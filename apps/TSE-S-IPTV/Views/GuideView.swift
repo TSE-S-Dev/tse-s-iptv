@@ -104,9 +104,8 @@ struct GuideView: View {
             }
             .padding(.horizontal, Metrics.s(12))
             .frame(width: width, height: rowHeight - 8, alignment: .leading)
-            .background(isLive ? Theme.violet.opacity(0.35) : Theme.panel, in: RoundedRectangle(cornerRadius: 8))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GuideCellStyle(isLive: isLive))
         .accessibilityLabel("\(p.title), \(Format.programme(p, use24Hour: model.interface.use24HourClock) ?? "")")
     }
 
@@ -132,6 +131,30 @@ struct GuideView: View {
             let fixed = list.map { p -> EPGProgramme in var q = p; q.channelID = channelID; return q }
             try? await model.sync.storeProgrammes(fixed, profileID: profileID)
             rows[ch.id] = fixed.filter { $0.end > windowStart && $0.start < windowEnd }.map(model.shift)
+        }
+    }
+}
+
+/// A programme in the grid. Focused on Apple TV it turns white with dark text, like the app's lists:
+/// the system's plain style lightened the box but left the text white, which made it unreadable.
+private struct GuideCellStyle: ButtonStyle {
+    let isLive: Bool
+    func makeBody(configuration: Configuration) -> some View { Cell(configuration: configuration, isLive: isLive) }
+
+    private struct Cell: View {
+        let configuration: ButtonStyleConfiguration
+        let isLive: Bool
+        @Environment(\.isFocused) private var isFocused
+
+        var body: some View {
+            configuration.label
+                .foregroundStyle(isFocused ? Color.black : Color.white)
+                .background(isFocused ? Color.white : (isLive ? Theme.violet.opacity(0.35) : Theme.panel),
+                            in: RoundedRectangle(cornerRadius: 8))
+                .scaleEffect(isFocused ? 1.06 : (configuration.isPressed ? 0.97 : 1))
+                .shadow(color: .black.opacity(isFocused ? 0.5 : 0), radius: 12, y: 6)
+                .zIndex(isFocused ? 1 : 0)
+                .animation(.easeOut(duration: 0.15), value: isFocused)
         }
     }
 }

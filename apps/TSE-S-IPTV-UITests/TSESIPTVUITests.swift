@@ -480,7 +480,9 @@ final class TSESIPTVUITests: XCTestCase {
         XCTAssertTrue(guide.hasFocus, "one press right from the channel list reaches the Guide button")
         remote.press(.select)
         XCTAssertTrue(app.staticTexts["Guide"].waitForExistence(timeout: 5), "the guide opens")
-        sleep(2)
+        sleep(3)
+        remote.press(.right)  // move along the first row, so a programme is focused
+        sleep(1)
         snapshot("Guide")
     }
 

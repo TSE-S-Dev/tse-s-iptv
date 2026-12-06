@@ -247,11 +247,10 @@ private struct OptionsPanel: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title).font(.headline).foregroundStyle(Theme.teal)
             if scrolls {
-                ScrollView(.vertical) {
-                    LazyVStack(alignment: .leading, spacing: 12) { content() }
-                        .padding(.vertical, 6)
-                }
-                .scrollClipDisabled(false)
+                // Built like the Live TV channel list, which scrolls fast however long it is: a plain List
+                // (the focus engine only weighs the visible rows) of flat, unanimated highlights.
+                List { content() }
+                    .listStyle(.plain)
             } else {
                 content()
             }
@@ -262,6 +261,8 @@ private struct OptionsPanel: View {
         .tvFocusSection()
     }
 
+    /// A flat highlight, like the channel list: the system's plain style lifts each row and animates it back,
+    /// which makes a long list of languages lag as focus runs down it.
     private func choice(_ label: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
@@ -269,7 +270,8 @@ private struct OptionsPanel: View {
                 Text(label).lineLimit(1)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.listRow)
+        .listRowStyle()
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
