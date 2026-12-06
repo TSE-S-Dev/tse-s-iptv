@@ -456,6 +456,34 @@ final class TSESIPTVUITests: XCTestCase {
         snapshot("Notices")
     }
 
+    /// Live TV › a channel › right: the Guide button takes focus and opens the guide.
+    func testGuideOpensFromLiveTV() throws {
+        try XCTSkipUnless(testServerIsUp(), "Start the Docker test server to run this test")
+        try signInToTestServer()
+        remote.press(.up)
+        remote.press(.right)  // Live TV
+        remote.press(.select)
+        sleep(2)
+        let allChannels = app.buttons["All channels"]
+        XCTAssertTrue(allChannels.waitForExistence(timeout: 10))
+        remote.press(.down)
+        for _ in 0..<4 where !allChannels.hasFocus { remote.press(.down) }
+        remote.press(.select)
+        sleep(2)
+        remote.press(.right)  // into the channel list, top channel
+        sleep(1)
+        remote.press(.right)  // across to the Guide button
+        sleep(1)
+        let guide = app.buttons["Guide"]
+        XCTAssertTrue(guide.exists)
+        snapshot("Guide-button")
+        XCTAssertTrue(guide.hasFocus, "one press right from the channel list reaches the Guide button")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Guide"].waitForExistence(timeout: 5), "the guide opens")
+        sleep(2)
+        snapshot("Guide")
+    }
+
     private func signInToTestServer() throws {
         XCTAssertTrue(app.staticTexts["Welcome to TSE\u{2011}S IPTV"].waitForExistence(timeout: 10))
         remote.press(.select)

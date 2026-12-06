@@ -33,6 +33,7 @@ MEDIA_DIR=media-out python3 -m server.app         # http://localhost:8080
 | --- | --- | --- | --- |
 | `demo` | `demo` | 4 | Everyday testing |
 | `limited` | `limited` | 1 | Tests the "connection limit reached" path |
+| `slow` | `slow` | 4 | Films and episodes download at 8 MB/s (`SLOW_RATE`), so download progress shows |
 | `expired` | `expired` | 1 | Account status `Expired` |
 
 Change them with `XTREAM_USERS="user:pass:max[:status],…"`.

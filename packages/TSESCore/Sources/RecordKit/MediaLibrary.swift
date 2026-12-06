@@ -123,7 +123,9 @@ public actor MediaLibrary {
 
     private func reconcilePurged() {
         var changed = false
-        for (id, item) in items where item.status == .complete || item.status == .paused {
+        // Only finished items have a file to lose. A paused download has none yet (its partial data is
+        // the session's resume data), so a missing file doesn't mean the system cleared it.
+        for (id, item) in items where item.status == .complete {
             if !FileManager.default.fileExists(atPath: fileURL(for: item).path) {
                 items[id]?.status = .purged
                 changed = true

@@ -134,13 +134,13 @@ struct FilmDetailView: View {
                         Button { model.play(.film(film)) } label: { Label("Play", systemImage: "play.fill") }
                     }
                     if AppConfig.recordingEnabled {
-                        Button {
+                        DownloadControl(state: model.downloads.state(.movie, id: film.id), name: film.name) {
                             Task {
                                 guard let client = model.client else { return }
                                 await model.downloads.enqueueFilm(client: client, film: film, details: details)
                                 model.toast = "Downloading \(film.name)"
                             }
-                        } label: { Label("Download", systemImage: "arrow.down.circle") }
+                        }
                     }
                     Button {
                         isFavourite = model.catalog()?.toggleFavourite(.movie, itemID: film.id, title: film.name, imageURL: film.posterURL) ?? false
@@ -313,14 +313,14 @@ struct SeriesDetailView: View {
                 .padding(.vertical, 8)
             }
             if AppConfig.recordingEnabled {
-                Button {
+                DownloadControl(state: model.downloads.state(.series, id: ep.id), compact: true,
+                                name: "Episode \(ep.episodeNumber)") {
                     Task {
                         guard let client = model.client else { return }
                         await model.downloads.enqueueEpisode(client: client, episode: ep, seriesName: series.name, seriesID: series.id, artwork: series.coverURL)
                         model.toast = "Downloading \(series.name) S\(ep.season)E\(ep.episodeNumber)"
                     }
-                } label: { Image(systemName: "arrow.down.circle") }
-                .accessibilityLabel("Download episode \(ep.episodeNumber)")
+                }
             }
         }
     }

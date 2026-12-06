@@ -10,7 +10,9 @@ Endpoints: player_api.php (login and every action the app uses), xmltv.php, get.
 Configuration (environment):
   MEDIA_DIR        default /media
   PORT             default 8080
-  XTREAM_USERS     "demo:demo:4,limited:limited:1,expired:expired:1:Expired" (user:pass:max_connections[:status])
+  XTREAM_USERS     "demo:demo:4,limited:limited:1,expired:expired:1:Expired,slow:slow:4" (user:pass:max_connections[:status])
+  SLOW_USERS       "slow": these logins get films and episodes at SLOW_RATE bytes a second, so the app's
+                   download progress can be seen and tested (default 8 MB/s)
   TIMEZONE         server_info.timezone, default Europe/London
   TRUST_PROXY      "1" behind a reverse proxy (the App Review deployment): take the public scheme and
                    host from X-Forwarded-Proto and X-Forwarded-Host
@@ -56,7 +58,9 @@ def parse_users(spec):
     return users
 
 
-USERS = parse_users(os.environ.get("XTREAM_USERS", "demo:demo:4,limited:limited:1,expired:expired:1:Expired"))
+USERS = parse_users(os.environ.get("XTREAM_USERS", "demo:demo:4,limited:limited:1,expired:expired:1:Expired,slow:slow:4"))
+SLOW_USERS = set(u for u in os.environ.get("SLOW_USERS", "slow").split(",") if u)
+SLOW_RATE = int(os.environ.get("SLOW_RATE", str(8 * 1024 * 1024)))
 CREATED = int(time.time()) - 30 * 86400
 
 
@@ -545,7 +549,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             ext = path.rsplit(".", 1)[-1]
             ctype = {"mp4": "video/mp4", "mkv": "video/x-matroska", "ts": "video/mp2t"}.get(ext, "application/octet-stream")
-            self.serve_file(path, ctype)
+            self.serve_file(path, ctype, rate=SLOW_RATE if name in SLOW_USERS else None)
         finally:
             CONNECTIONS.close(name, cid)
 
@@ -572,8 +576,8 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             CONNECTIONS.close(name, cid)
 
-    def serve_file(self, path, ctype):
-        """Serves a file with Range support (for download resume and seeking)."""
+    def serve_file(self, path, ctype, rate=None):
+        """Serves a file with Range support (for download resume and seeking), at most `rate` bytes a second."""
         size = os.path.getsize(path)
         rng = self.headers.get("Range")
         start, end = 0, size - 1
@@ -608,6 +612,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command == "HEAD":
             return
+        began = time.monotonic()
+        sent = 0
         with open(path, "rb") as fh:
             fh.seek(start)
             remaining = end - start + 1
@@ -617,6 +623,11 @@ class Handler(BaseHTTPRequestHandler):
                     break
                 self.wfile.write(chunk)
                 remaining -= len(chunk)
+                sent += len(chunk)
+                if rate:
+                    ahead = sent / rate - (time.monotonic() - began)
+                    if ahead > 0:
+                        time.sleep(ahead)
 
 
 def main():

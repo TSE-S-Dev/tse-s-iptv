@@ -14,9 +14,27 @@ public final class DownloadManager {
         public var fraction: Double { expected > 0 ? Double(received) / Double(expected) : 0 }
     }
 
+    /// What a film or episode's download is doing, for the indicators on its page.
+    public enum State: Equatable, Sendable {
+        case queued
+        /// The fraction done, or nil while the size isn't known yet.
+        case downloading(Double?)
+        case paused
+        case complete
+        case failed
+    }
+
     public private(set) var queue: [String] = []
     public private(set) var progress: [String: Progress] = [:]
-    public var maxConcurrent: Int { didSet { maxConcurrent = min(3, max(1, maxConcurrent)); pump() } }
+    /// The library's downloads by what they are ("movie:123", "series:456"): the item and its status.
+    private var bySource: [String: (itemID: String, status: MediaItem.Status)] = [:]
+    private var libraryObserver: NSObjectProtocol?
+    /// 1 to 3. (Clamped in the setter: assigning to itself in a didSet would recurse forever under @Observable.)
+    public var maxConcurrent: Int {
+        get { concurrentLimit }
+        set { concurrentLimit = min(3, max(1, newValue)); pump() }
+    }
+    private var concurrentLimit: Int
 
     public let library: MediaLibrary
     private let defaults: UserDefaults
@@ -33,7 +51,7 @@ public final class DownloadManager {
                 defaults: UserDefaults = .standard, background: Bool = true) {
         self.library = library
         self.defaults = defaults
-        self.maxConcurrent = min(3, max(1, maxConcurrent))
+        concurrentLimit = min(3, max(1, maxConcurrent))
         delegate = Delegate()
         let cfg = background ? URLSessionConfiguration.background(withIdentifier: identifier) : .default
         cfg.httpMaximumConnectionsPerHost = 3
@@ -44,6 +62,11 @@ public final class DownloadManager {
         if let saved = defaults.dictionary(forKey: "tse-s-iptv.downloadRequests") as? [String: String] {
             for (id, url) in saved { if let u = URL(string: url) { requests[id] = URLRequest(url: u) } }
         }
+        // The library posts a change after every update, delete and purge: keep the per-film states in step.
+        libraryObserver = NotificationCenter.default.addObserver(forName: .mediaLibraryChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor [weak self] in await self?.refreshStates() }
+        }
+        Task { await refreshStates() }
         // Reattach to tasks that kept running while the app was suspended.
         session.getAllTasks { [weak self] tasks in
             let running = tasks.compactMap { task -> (String, URLSessionDownloadTask)? in
@@ -57,6 +80,37 @@ public final class DownloadManager {
     }
 
     // MARK: Public API
+
+    /// The download of a film (`.movie`) or episode (`.series`, by episode ID), if there is one.
+    public func state(_ kind: ContentKind, id: Int) -> State? {
+        guard let entry = bySource[Self.key(kind, id)] else { return nil }
+        switch entry.status {
+        case .queued: return .queued
+        case .inProgress:
+            let p = progress[entry.itemID]
+            return .downloading(p.flatMap { $0.expected > 0 ? $0.fraction : nil })
+        case .paused: return .paused
+        case .complete: return .complete
+        case .failed: return .failed
+        case .purged: return nil
+        }
+    }
+
+    /// Reloads which films and episodes have downloads from the library.
+    public func refreshStates() async {
+        // When a film was downloaded more than once, the one in progress wins, then a finished one.
+        let rank: [MediaItem.Status: Int] = [.inProgress: 5, .queued: 4, .paused: 3, .complete: 2, .failed: 1]
+        var map: [String: (itemID: String, status: MediaItem.Status)] = [:]
+        for item in await library.all() where item.kind == .download && item.status != .purged {
+            guard let source = item.source else { continue }
+            let key = Self.key(source.kind, source.id)
+            if let current = map[key], rank[current.status, default: 0] >= rank[item.status, default: 0] { continue }
+            map[key] = (item.id, item.status)
+        }
+        bySource = map
+    }
+
+    private static func key(_ kind: ContentKind, _ id: Int) -> String { "\(kind.rawValue):\(id)" }
 
     /// Adds a film to the queue.
     @discardableResult

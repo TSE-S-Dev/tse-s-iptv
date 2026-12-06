@@ -85,6 +85,15 @@ struct MediaLibraryTests {
         #expect(await reopened.all().isEmpty)
     }
 
+    /// A paused download has no file yet: opening the Library must not mark it purged.
+    @Test func pausedDownloadStaysPaused() async {
+        let root = tempDir()
+        let lib = MediaLibrary(root: root, index: FileIndexStore(url: root.appendingPathComponent("i.json")))
+        let a = MediaItem(kind: .download, title: "Half", fileExtension: "mp4", status: .paused)
+        await lib.upsert(a)
+        #expect(await lib.all().first?.status == .paused)
+    }
+
     @Test func freeSpaceKeepsEntry() async throws {
         let root = tempDir()
         let lib = MediaLibrary(root: root, index: FileIndexStore(url: root.appendingPathComponent("i.json")))
@@ -114,5 +123,47 @@ struct RecorderIntegrationTests {
         #expect(bytes > 188 * 100)
         let head = try FileHandle(forReadingFrom: file).read(upToCount: 1)
         #expect(head?.first == 0x47, "MPEG-TS sync byte, bytes written unchanged")
+    }
+}
+
+@Suite("Download manager")
+@MainActor
+struct DownloadManagerTests {
+    /// Settings › Recording › Simultaneous downloads: changing it used to crash (the setter recursed).
+    @Test func changingSimultaneousDownloads() {
+        let root = tempDir()
+        let lib = MediaLibrary(root: root, index: FileIndexStore(url: root.appendingPathComponent("i.json")))
+        let manager = DownloadManager(library: lib, identifier: "test.\(UUID().uuidString)", maxConcurrent: 2,
+                                      defaults: UserDefaults(suiteName: UUID().uuidString)!, background: false)
+        for n in [1, 3, 2] {
+            manager.maxConcurrent = n
+            #expect(manager.maxConcurrent == n)
+        }
+        manager.maxConcurrent = 7
+        #expect(manager.maxConcurrent == 3, "at most 3")
+        manager.maxConcurrent = 0
+        #expect(manager.maxConcurrent == 1, "at least 1")
+    }
+
+    /// The film and episode pages show each download's state, found by what was downloaded.
+    @Test func statesByFilmAndEpisode() async {
+        let root = tempDir()
+        let lib = MediaLibrary(root: root, index: FileIndexStore(url: root.appendingPathComponent("i.json")))
+        var film = MediaItem(kind: .download, title: "Film", fileExtension: "mp4", status: .complete)
+        film.source = .init(kind: .movie, id: 12)
+        var episode = MediaItem(kind: .download, title: "Show", fileExtension: "mkv", status: .queued)
+        episode.source = .init(kind: .series, id: 34, seriesID: 3)
+        await lib.upsert(film)
+        await lib.upsert(episode)
+        try? Data("x".utf8).write(to: lib.fileURL(for: film))  // a finished download without its file counts as purged
+        let manager = DownloadManager(library: lib, identifier: "test.\(UUID().uuidString)",
+                                      defaults: UserDefaults(suiteName: UUID().uuidString)!, background: false)
+        await manager.refreshStates()
+        #expect(manager.state(.movie, id: 12) == .complete)
+        #expect(manager.state(.series, id: 34) == .queued)
+        #expect(manager.state(.movie, id: 34) == nil, "a film and an episode with the same ID are different")
+        await lib.delete(id: film.id)
+        await manager.refreshStates()
+        #expect(manager.state(.movie, id: 12) == nil, "deleted from the Library")
     }
 }

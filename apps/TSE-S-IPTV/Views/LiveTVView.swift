@@ -83,8 +83,10 @@ struct LiveTVView: View {
             channelList
                 .frame(width: Metrics.s(640))
                 .tvFocusSection()
+            // A focus section, so pressing right from any channel reaches the Guide button at the bottom.
             LivePreview(focus: focus, fallback: channels.first, canShowGuide: !channels.isEmpty) { showGuide = true }
                 .frame(maxWidth: .infinity)
+                .tvFocusSection()
         }
         .padding(.horizontal, Metrics.s(60))
     }

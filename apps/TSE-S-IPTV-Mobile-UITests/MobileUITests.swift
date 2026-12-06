@@ -396,10 +396,45 @@ final class MobileUITests: XCTestCase {
         XCTAssertTrue(row.waitForNonExistence(timeout: 3), "cleared")
     }
 
+    /// Downloading a film: its Download button shows progress, then "Downloaded". The `slow` test login
+    /// downloads at 8 MB/s, so the 150 MB film takes about 20 seconds.
+    func testDownloadShowsProgress() throws {
+        try XCTSkipUnless(testServerIsUp(), "Start the Docker test server to run this test")
+        app.terminate()
+        app.launchEnvironment["TSES_TEST_USER"] = "slow"
+        app.launch()
+        signIn()
+        openFilm("Three Minutes")
+        let download = app.buttons["download"]
+        XCTAssertTrue(download.waitForExistence(timeout: 5))
+        XCTAssertEqual(download.label, "Download")
+        download.tap()
+
+        let progress = app.buttons.matching(NSPredicate(format: "identifier == 'download' AND label MATCHES 'Downloading [0-9]+%'")).firstMatch
+        XCTAssertTrue(progress.waitForExistence(timeout: 15), "shows the percentage, got \(download.label)")
+        sleep(3)
+        snapshot("Download-progress")
+        let first = Int(progress.label.filter(\.isNumber)) ?? 0
+        sleep(3)
+        let later = Int(app.buttons["download"].label.filter(\.isNumber)) ?? 100
+        XCTAssertGreaterThan(later, first, "the percentage goes up")
+
+        let done = app.buttons.matching(NSPredicate(format: "identifier == 'download' AND label == 'Downloaded'")).firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 60), "finishes")
+        snapshot("Download-done")
+    }
+
     // MARK: Helpers
 
     /// Films › drag along the row to the film whose title contains `name`, open it and press Play.
     private func playFilm(_ name: String) {
+        openFilm(name)
+        let play = app.buttons.matching(NSPredicate(format: "label == 'Play' OR label BEGINSWITH 'Resume'")).firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 5))
+        play.tap()
+    }
+
+    private func openFilm(_ name: String) {
         tab("Films")
         let poster = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
         let row = app.staticTexts["Decoder Test Matrix"]
@@ -416,9 +451,6 @@ final class MobileUITests: XCTestCase {
         }
         XCTAssertTrue(onScreen(), name)
         poster.tap()
-        let play = app.buttons.matching(NSPredicate(format: "label == 'Play' OR label BEGINSWITH 'Resume'")).firstMatch
-        XCTAssertTrue(play.waitForExistence(timeout: 5))
-        play.tap()
     }
 
     /// The player's controls show when it opens and hide after a few seconds; a tap toggles them. The test
