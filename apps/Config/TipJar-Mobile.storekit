@@ -1,0 +1,105 @@
+{
+  "identifier": "5923076C-E55E-4781-86D5-DF6BC3001D79",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6760000101",
+      "localizations": [
+        {
+          "description": "Say thanks with a small tip. Unlocks nothing.",
+          "displayName": "Small Tip",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "cloud.thesoftwareengineer.tse_s_iptv_mobile.tip.small",
+      "referenceName": "Small tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6760000102",
+      "localizations": [
+        {
+          "description": "Say thanks with a medium tip. Unlocks nothing.",
+          "displayName": "Medium Tip",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "cloud.thesoftwareengineer.tse_s_iptv_mobile.tip.medium",
+      "referenceName": "Medium tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6760000103",
+      "localizations": [
+        {
+          "description": "Say thanks with a large tip. Unlocks nothing.",
+          "displayName": "Large Tip",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "cloud.thesoftwareengineer.tse_s_iptv_mobile.tip.large",
+      "referenceName": "Large tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6760000104",
+      "localizations": [
+        {
+          "description": "Say thanks with a small tip. Unlocks nothing.",
+          "displayName": "Small Tip",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "cloud.thesoftwareengineer.tse_s_iptv_mac.tip.small",
+      "referenceName": "Small tip (Mac)",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6760000105",
+      "localizations": [
+        {
+          "description": "Say thanks with a medium tip. Unlocks nothing.",
+          "displayName": "Medium Tip",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "cloud.thesoftwareengineer.tse_s_iptv_mac.tip.medium",
+      "referenceName": "Medium tip (Mac)",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6760000106",
+      "localizations": [
+        {
+          "description": "Say thanks with a large tip. Unlocks nothing.",
+          "displayName": "Large Tip",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "cloud.thesoftwareengineer.tse_s_iptv_mac.tip.large",
+      "referenceName": "Large tip (Mac)",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_locale": "en_GB",
+    "_storefront": "GBR"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

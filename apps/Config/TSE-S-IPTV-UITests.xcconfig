@@ -1,0 +1,9 @@
+PRODUCT_NAME = TSE-S-IPTV-UITests
+PRODUCT_MODULE_NAME = TSESIPTVUITests
+PRODUCT_BUNDLE_IDENTIFIER = cloud.thesoftwareengineer.tse-s-iptv.uitests
+SDKROOT = appletvos
+SUPPORTED_PLATFORMS = appletvos appletvsimulator
+TARGETED_DEVICE_FAMILY = 3
+TEST_TARGET_NAME = TSE-S IPTV
+GENERATE_INFOPLIST_FILE = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks

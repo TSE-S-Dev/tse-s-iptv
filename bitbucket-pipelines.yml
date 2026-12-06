@@ -1,0 +1,91 @@
+# TSE-S IPTV CI
+#  - Linux (Bitbucket cloud): build the Docker test server, start it, run the API contract tests.
+#    This is the only step that runs at the moment.
+#  - macOS steps (Swift package tests, tvOS simulator tests, TestFlight upload on v* tags) are turned off:
+#    they need a self-hosted macOS runner. To turn them on, register a Mac under Repository settings ›
+#    Runners (labels self.hosted, macos; with Docker, Xcode 16+ and xcodegen), add "- step: *mac-tests"
+#    to the parallel blocks below, and uncomment the tags pipeline at the end.
+
+definitions:
+  services:
+    docker:
+      memory: 3072
+  steps:
+    - step: &contract-tests
+        name: Test server contract tests (Linux)
+        image: python:3.12-slim
+        services: [docker]
+        caches: [docker]
+        script:
+          - cd testserver
+          - docker build -t tse-s/testserver:ci .
+          - docker volume create tse-s-media
+          # Short clips keep the media step quick in CI.
+          - docker run --rm -e MEDIA_DIR=/media -e DURATION=10 -v tse-s-media:/media tse-s/testserver:ci /app/media/generate.sh
+          - docker run -d --name xtream -p 8080:8080 -e MEDIA_DIR=/media -v tse-s-media:/media tse-s/testserver:ci
+          - for i in $(seq 1 30); do python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')" && break; sleep 1; done
+          - BASE_URL=http://localhost:8080 python3 -m unittest discover -s tests -v
+        after-script:
+          - docker logs xtream || true
+
+    - step: &mac-tests
+        name: Swift tests and tvOS simulator (macOS runner)
+        runs-on: [self.hosted, macos]
+        script:
+          - export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
+          - (cd testserver && docker compose up -d --build --wait xtream-mock)
+          - (cd packages/TSESCore && TSES_TEST_SERVER=http://localhost:8080 swift test)
+          - (cd apps && xcodegen generate)
+          - >-
+            TEST_RUNNER_TSES_TEST_SERVER=http://localhost:8080
+            xcodebuild test -workspace TSE-S-IPTV.xcworkspace -scheme "TSE-S IPTV"
+            -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)'
+            -resultBundlePath build/TSE-S-IPTV.xcresult CODE_SIGNING_ALLOWED=NO
+          - >-
+            TEST_RUNNER_TSES_TEST_SERVER=http://localhost:8080
+            xcodebuild test -workspace TSE-S-IPTV.xcworkspace -scheme "TSE-S IPTV App Store"
+            -only-testing:"TSE-S IPTV App Store UITests"
+            -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)'
+            -resultBundlePath build/TSE-S-IPTV-AppStore.xcresult CODE_SIGNING_ALLOWED=NO
+          - >-
+            xcodebuild build -workspace TSE-S-IPTV.xcworkspace -scheme "TSE-S Dock"
+            -destination 'platform=macOS' CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
+        after-script:
+          - (cd testserver && docker compose down) || true
+        artifacts:
+          - build/TSE-S-IPTV.xcresult/**
+          - build/TSE-S-IPTV-AppStore.xcresult/**
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *contract-tests
+  branches:
+    main:
+      - step: *contract-tests
+  # Needs the macOS runner (see the top of this file).
+  # tags:
+  #   'v*':
+  #     - step: *mac-tests
+  #     - step:
+  #         name: Archive and upload to TestFlight
+  #         runs-on: [self.hosted, macos]
+  #         deployment: production
+  #         script:
+  #           # Needs repository variables: APPSTORE_API_KEY_ID, APPSTORE_API_ISSUER, APPSTORE_API_KEY_PATH
+  #           # (an App Store Connect API key on the runner) and Signing.xcconfig present on the runner.
+  #           - export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
+  #           - (cd apps && xcodegen generate)
+  #           # The App Store app (no MPVKit/LGPL code). TestFlight and the App Store share one record.
+  #           - >-
+  #             xcodebuild archive -workspace TSE-S-IPTV.xcworkspace -scheme "TSE-S IPTV App Store"
+  #             -configuration Release-AppStore -destination 'generic/platform=tvOS'
+  #             -archivePath build/TSE-S-IPTV.xcarchive -allowProvisioningUpdates
+  #             -authenticationKeyPath "$APPSTORE_API_KEY_PATH" -authenticationKeyID "$APPSTORE_API_KEY_ID"
+  #             -authenticationKeyIssuerID "$APPSTORE_API_ISSUER"
+  #             CURRENT_PROJECT_VERSION=$BITBUCKET_BUILD_NUMBER
+  #           - >-
+  #             xcodebuild -exportArchive -archivePath build/TSE-S-IPTV.xcarchive
+  #             -exportOptionsPlist apps/Config/ExportOptions-AppStore.plist -exportPath build/export
+  #             -allowProvisioningUpdates -authenticationKeyPath "$APPSTORE_API_KEY_PATH"
+  #             -authenticationKeyID "$APPSTORE_API_KEY_ID" -authenticationKeyIssuerID "$APPSTORE_API_ISSUER"

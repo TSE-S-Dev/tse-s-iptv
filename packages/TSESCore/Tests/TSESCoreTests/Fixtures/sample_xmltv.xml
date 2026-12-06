@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv generator-info-name="TSE-S IPTV test server">
+  <channel id="clock.tse-s"><display-name>TSE-S Clock</display-name></channel>
+  <channel id="utc.tse-s"><display-name>World Clock UTC</display-name></channel>
+  <channel id="bars.tse-s"><display-name>SMPTE Bars HD</display-name></channel>
+  <channel id="wheel.tse-s"><display-name>Colour Wheel</display-name></channel>
+  <channel id="mpeg2.tse-s"><display-name>MPEG-2 1080i (software decode)</display-name></channel>
+  <channel id="hevc.tse-s"><display-name>HEVC 10-bit Channel</display-name></channel>
+  <programme start="20261203210000 +0000" stop="20261203213000 +0000" channel="clock.tse-s"><title lang="en">Pixel Perfect</title><desc lang="en">Pixel Perfect on TSE-S Clock. Generated guide data for testing now/next, the guide grid and catch-up.</desc></programme>
+  <programme start="20261203213000 +0000" stop="20261203220000 +0000" channel="clock.tse-s"><title lang="en">Sync &amp; Sound</title><desc lang="en">Sync &amp; Sound on TSE-S Clock. Generated guide data for testing now/next, the guide grid and catch-up.</desc></programme>
+  <programme start="20261203220000 +0000" stop="20261203223000 +0000" channel="clock.tse-s"><title lang="en">Lip Sync Today</title><desc lang="en">Lip Sync Today on TSE-S Clock. Generated guide data for testing now/next, the guide grid and catch-up.</desc></programme>
+  <programme start="20261203223000 +0000" stop="20261203230000 +0000" channel="clock.tse-s"><title lang="en">Chroma Key Club</title><desc lang="en">Chroma Key Club on TSE-S Clock. Generated guide data for testing now/next, the guide grid and catch-up.</desc></programme>
+</tv>

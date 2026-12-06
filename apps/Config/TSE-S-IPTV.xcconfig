@@ -1,0 +1,11 @@
+PRODUCT_NAME = TSE-S-IPTV
+PRODUCT_MODULE_NAME = TSESIPTV
+PRODUCT_BUNDLE_IDENTIFIER = cloud.thesoftwareengineer.tse-s-iptv
+SDKROOT = appletvos
+SUPPORTED_PLATFORMS = appletvos appletvsimulator
+TARGETED_DEVICE_FAMILY = 3
+INFOPLIST_FILE = Config/TSE-S-IPTV-Info.plist
+CODE_SIGN_ENTITLEMENTS = Config/TSE-S-IPTV.entitlements
+ASSETCATALOG_COMPILER_APPICON_NAME = App Icon & Top Shelf Image
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks

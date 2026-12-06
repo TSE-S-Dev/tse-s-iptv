@@ -1,0 +1,5 @@
+{
+  "user_info": {"username": "legacy", "auth": "1", "status": "Active", "exp_date": "1893456000",
+                "is_trial": "1", "active_cons": "0", "max_connections": "1", "allowed_output_formats": "m3u8,ts,rtmp"},
+  "server_info": {"url": "legacy.example", "port": "80", "https_port": "", "server_protocol": "http", "timezone": "Europe/Berlin"}
+}

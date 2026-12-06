@@ -1,0 +1,15 @@
+// Development: points at the local Docker test server by default. Recording and downloads on.
+#include "Shared.xcconfig"
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG $(TSES_RECORDING_FLAG)
+SWIFT_OPTIMIZATION_LEVEL = -Onone
+ONLY_ACTIVE_ARCH = YES
+ENABLE_TESTABILITY = YES
+DEBUG_INFORMATION_FORMAT = dwarf
+
+// xcconfig treats // as a comment, hence the $() in the URL.
+// A real Apple TV can use the Mac's address instead, e.g. http:/$()/dev-mac.local:8080
+TSES_DEFAULT_SERVER = http:/$()/localhost:8080
+
+// Optional, git-ignored local overrides (e.g. TSES_DEFAULT_SERVER for a real Apple TV).
+#include? "Local.xcconfig"

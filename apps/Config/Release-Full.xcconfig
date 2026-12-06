@@ -1,0 +1,9 @@
+// TestFlight and build-from-source. Recording and downloads on.
+#include "Shared.xcconfig"
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(TSES_RECORDING_FLAG)
+SWIFT_OPTIMIZATION_LEVEL = -O
+SWIFT_COMPILATION_MODE = wholemodule
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+VALIDATE_PRODUCT = YES
+TSES_DEFAULT_SERVER =

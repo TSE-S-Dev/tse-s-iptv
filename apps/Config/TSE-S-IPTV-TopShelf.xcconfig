@@ -1,0 +1,11 @@
+PRODUCT_NAME = TSE-S-IPTV-TopShelf
+PRODUCT_MODULE_NAME = TSESTopShelf
+PRODUCT_BUNDLE_IDENTIFIER = cloud.thesoftwareengineer.tse-s-iptv.topshelf
+SDKROOT = appletvos
+SUPPORTED_PLATFORMS = appletvos appletvsimulator
+TARGETED_DEVICE_FAMILY = 3
+INFOPLIST_FILE = Config/TSE-S-IPTV-TopShelf-Info.plist
+CODE_SIGN_ENTITLEMENTS = Config/TSE-S-IPTV-TopShelf.entitlements
+SKIP_INSTALL = YES
+APPLICATION_EXTENSION_API_ONLY = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks

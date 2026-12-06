@@ -1,0 +1,1877 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		029CD8A0AAFA0C0B71896BA9 /* MobileUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB4168FBCEC23AD730FCBB43 /* MobileUITests.swift */; };
+		07B8FEBF8659DE5F3DC1E434 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73E7C2E5FA0578F5C72200E /* AppModel.swift */; };
+		07BD2515752D0AD597179ABD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E36E4E7130AA09D9D3E9062 /* RootView.swift */; };
+		0A8EDF91AF1E8B98BB3C1D60 /* XtreamKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9A13D5230D0C13859CC9EB36 /* XtreamKit */; };
+		0CAC3AD141E0F276E93A07A3 /* XtreamKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9446FE4E0A237922D764AFF4 /* XtreamKit */; };
+		0D701184FC89E7078D396A9E /* RecordKit in Frameworks */ = {isa = PBXBuildFile; productRef = 515D12BCDC5F5163A42F57B3 /* RecordKit */; };
+		0F72D5A2E5B3889BE69547AF /* MediaRemux in Frameworks */ = {isa = PBXBuildFile; productRef = 82963F7018B16E2ECE8897AB /* MediaRemux */; };
+		0FDABCDBABB1219BF3025F90 /* TSESIPTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9BC1D7B3D7360830994EE0 /* TSESIPTVApp.swift */; };
+		15F5E130FA9A7E741DD9E4C5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92139B158F57A2AF2779B1F9 /* Assets.xcassets */; };
+		17DA5CCA2D5C360B199F86C1 /* PINPromptWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016F707F22F3554AC1044AFE /* PINPromptWindow.swift */; };
+		190C9E1BDBD18E93B8349D81 /* ShareKit in Frameworks */ = {isa = PBXBuildFile; productRef = 313A491C71B6524743CA8584 /* ShareKit */; };
+		197DB39E71FDA0C32970C8AE /* TouchPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2D5684BBF532C78697B71D /* TouchPlayerViewController.swift */; };
+		19946B2508B5E98005DC87DB /* PlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA161DD193A66598FE8D453 /* PlayerViewController.swift */; };
+		1D1154C3872FD392380062A3 /* XtreamKit in Frameworks */ = {isa = PBXBuildFile; productRef = C1B7151E969AA272F01DEB11 /* XtreamKit */; };
+		1EB4E0A1C43E59AA95D2FA4A /* FilmsSeriesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55FA65CB1205336693A4DB6 /* FilmsSeriesViews.swift */; };
+		22A5D73EEAB4878CD3376A7F /* TouchPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2D5684BBF532C78697B71D /* TouchPlayerViewController.swift */; };
+		24399A016339BAA7B3A5662F /* FFmpegEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 886D92BFDB8943AD8DB28296 /* FFmpegEngine */; };
+		2459114CDFE1F253921E2CB4 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF6CCCAFE13FE263C2BD250 /* HomeView.swift */; };
+		2555E51DF7D1A65BFA1D8385 /* PlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4C521883C496CD7F7BBBBCA9 /* PlayerKit */; };
+		2C34541BF6471BC58318A172 /* TSESIPTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9BC1D7B3D7360830994EE0 /* TSESIPTVApp.swift */; };
+		2D84E7C242F7AC197D757F2A /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B928FE9AC972845E605672 /* LibraryView.swift */; };
+		30AC71E4542E9885BC49D536 /* PINPromptWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016F707F22F3554AC1044AFE /* PINPromptWindow.swift */; };
+		33B97494D5110730266F6B14 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05EE32D2DDE619F355B65A2 /* AppConfig.swift */; };
+		39B535815C56278DD2558E27 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92139B158F57A2AF2779B1F9 /* Assets.xcassets */; };
+		3D481D6F067708923EC613D5 /* TSE-S IPTV Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C014E27CD3E2CC4CD04B8FED /* TSE-S IPTV Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3E5273982D40692ABE497561 /* TSE-S IPTV Top Shelf.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 04F4A3EE8C73547F607EBE1B /* TSE-S IPTV Top Shelf.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		429EDAA53BA9029758BFB9C2 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF6CCCAFE13FE263C2BD250 /* HomeView.swift */; };
+		45ADF7BCAAE8ED763A45173D /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05EE32D2DDE619F355B65A2 /* AppConfig.swift */; };
+		45C68360A0CD858EA9B20116 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F922FF72808CBC8399C676 /* SettingsView.swift */; };
+		47FA63F57708F1089B7FEFFE /* WelcomeFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6505881D0E4DD632406078BE /* WelcomeFlow.swift */; };
+		48252CF5BC3D71DE0960D751 /* ShareKit in Frameworks */ = {isa = PBXBuildFile; productRef = 175C7ED51CA8011A64B67EDE /* ShareKit */; };
+		499C4CE824C594C7F0A84E8F /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06110A1BF0E4E2CC437FC60B /* GuideView.swift */; };
+		4A89DD9E1C76CD887F3A10C3 /* PlayerOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56D1F779BA6D05BF4AB5BF3 /* PlayerOverlay.swift */; };
+		4DE7ACD5EBE9AB3F34074AFD /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05EE32D2DDE619F355B65A2 /* AppConfig.swift */; };
+		4F0C066380603932C9A7E733 /* FFmpegEngine in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = F6CF5C9D1B0391226218D4C9 /* FFmpegEngine */; };
+		50A772FA49D159D07192DD8E /* PlayerOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56D1F779BA6D05BF4AB5BF3 /* PlayerOverlay.swift */; };
+		526C9423E9C58A93D78719E2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F922FF72808CBC8399C676 /* SettingsView.swift */; };
+		563F5AF25DB58C6ADE8FEFCB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0344567414FC704762EB78D6 /* SwiftUI.framework */; };
+		56BEE41ED7240B0EE944DD6F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E36E4E7130AA09D9D3E9062 /* RootView.swift */; };
+		59B4398F267FD783423550A6 /* PlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA161DD193A66598FE8D453 /* PlayerViewController.swift */; };
+		5AE70F7602BB734596A9EAAD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E36E4E7130AA09D9D3E9062 /* RootView.swift */; };
+		5B68B18DBC4A24B2D00FF468 /* PlayerOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56D1F779BA6D05BF4AB5BF3 /* PlayerOverlay.swift */; };
+		5FEC46B81A824404C830EA67 /* PlayerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF076BB50004B7FD6558B54E /* PlayerController.swift */; };
+		61EC819E031119FBADE16884 /* PlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 10BC40FE35786DA88B27D31E /* PlayerKit */; };
+		621CA6BC04B3492A6F197070 /* Licences in Resources */ = {isa = PBXBuildFile; fileRef = 181185CF83CA81055B433B8B /* Licences */; };
+		62EA6C7E2DB5C1919629FDBD /* XtreamKit in Frameworks */ = {isa = PBXBuildFile; productRef = AE42EF57D4C9400A4B597615 /* XtreamKit */; };
+		69BA253B39386503861BB862 /* PINPromptWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016F707F22F3554AC1044AFE /* PINPromptWindow.swift */; };
+		6A34FABE0787458255E85BF2 /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45AAD94CE74DB582218FDE8B /* TipJar.swift */; };
+		6B760134734236112AA77E9F /* CatalogStore in Frameworks */ = {isa = PBXBuildFile; productRef = D611A691A4E81B3FEEB5EADA /* CatalogStore */; };
+		6C5A70D34A4FFFBB90A3B944 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412FB619DE73D4CC08A6F02C /* Components.swift */; };
+		6E141291DE4633F1591E9D33 /* FFmpegEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 5B786FE5908A2F363B0B9DCC /* FFmpegEngine */; };
+		6F28AF957A07B8B148B1B0F7 /* Licences in Resources */ = {isa = PBXBuildFile; fileRef = 181185CF83CA81055B433B8B /* Licences */; };
+		700E2361053038261738BE6D /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45AAD94CE74DB582218FDE8B /* TipJar.swift */; };
+		70545829AF9EB910716FF6B8 /* LicencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15241AD4DEC382BBC78E4A35 /* LicencesView.swift */; };
+		7219665BE00534FDD122EB87 /* RecordKit in Frameworks */ = {isa = PBXBuildFile; productRef = 618D4443E19BCF8B35627F3F /* RecordKit */; };
+		7600FA7E2956EEB12BE568BF /* TSE-S IPTV Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C014E27CD3E2CC4CD04B8FED /* TSE-S IPTV Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		763730953AE91B870579AE08 /* PlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA161DD193A66598FE8D453 /* PlayerViewController.swift */; };
+		770FDE39DCB42C819C25A540 /* CatalogStore in Frameworks */ = {isa = PBXBuildFile; productRef = 0600C6573948E1490D3068FD /* CatalogStore */; };
+		784AAA41278CD4586D48C825 /* ShareKit in Frameworks */ = {isa = PBXBuildFile; productRef = 344AAFB679AE7E714839FC7E /* ShareKit */; };
+		78608E802302CFED5B1BD168 /* CatalogStore in Frameworks */ = {isa = PBXBuildFile; productRef = 017A023F8D14B7CFF2168423 /* CatalogStore */; };
+		79ABCB22E1C0904D312ED1F8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF6CCCAFE13FE263C2BD250 /* HomeView.swift */; };
+		7B146B981A82E1027B5C6BB1 /* TVServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 51FEFC29FFA8B0FC9291FC3C /* TVServices.framework */; };
+		7BDC287DCAA91EC9582F179E /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E36E4E7130AA09D9D3E9062 /* RootView.swift */; };
+		7CAB308212805F646587E4A5 /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45AAD94CE74DB582218FDE8B /* TipJar.swift */; };
+		7D15588639069517F2C25588 /* RecordKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2049DA62DB86CC55CEE36C2D /* RecordKit */; };
+		831D6C9D0BEAA4DD61D415EF /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06110A1BF0E4E2CC437FC60B /* GuideView.swift */; };
+		83A146DD3B2A9CD9CA6FB871 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6D968EDF28117AAEA4681BA /* Assets.xcassets */; };
+		83D37110EF83DB8F7E0B5DBA /* RecordKit in Frameworks */ = {isa = PBXBuildFile; productRef = DC37B7140B0AA903A8E38267 /* RecordKit */; };
+		854D96B26E0A67E8BB7EA0AB /* TSESDockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C87FC0C03CADA6AC728A3936 /* TSESDockApp.swift */; };
+		89294ADC54F121BCDD030256 /* FilmsSeriesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55FA65CB1205336693A4DB6 /* FilmsSeriesViews.swift */; };
+		89B7C21D65F2D26155B714D7 /* TSESIPTVUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69FCE25F0E734A1041B1AD8 /* TSESIPTVUITests.swift */; };
+		8EA91028FB16F5C80BB101E8 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73E7C2E5FA0578F5C72200E /* AppModel.swift */; };
+		912DD15025F0B9DEC66C0399 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06110A1BF0E4E2CC437FC60B /* GuideView.swift */; };
+		92010CEBC93405A8897F22D7 /* LiveTVView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795975A138B829E8E69497AE /* LiveTVView.swift */; };
+		93DC00B8A48AB33EFB340539 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BCC3AFCC8E69083E4B5A710 /* Assets.xcassets */; };
+		95E220E65BC5BD46FEC4B4E0 /* CatalogStore in Frameworks */ = {isa = PBXBuildFile; productRef = 6055B4DA8E6CF0829574DFB6 /* CatalogStore */; };
+		995FF5A3A007089E8641C395 /* TSESIPTVUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69FCE25F0E734A1041B1AD8 /* TSESIPTVUITests.swift */; };
+		9A07B14C1A2AC40BDB0B3803 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73E7C2E5FA0578F5C72200E /* AppModel.swift */; };
+		9AE230653AEBEE235AA18AF4 /* CatalogStore in Frameworks */ = {isa = PBXBuildFile; productRef = D880C57914E549D4913B6972 /* CatalogStore */; };
+		9BAD43EB54E4054E43E4F0EA /* FilmsSeriesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55FA65CB1205336693A4DB6 /* FilmsSeriesViews.swift */; };
+		9E1F99F7269773EC055C6433 /* FilmsSeriesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55FA65CB1205336693A4DB6 /* FilmsSeriesViews.swift */; };
+		A020C4D89AB2EAD34957EFAF /* DockModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D2F62C142B5A698F3D41A49 /* DockModel.swift */; };
+		A29C6216371D352765EB73E9 /* WelcomeFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6505881D0E4DD632406078BE /* WelcomeFlow.swift */; };
+		A319BE57CE04E695F3750307 /* CatalogStore in Frameworks */ = {isa = PBXBuildFile; productRef = 0649D6FE934314B402A3FDCD /* CatalogStore */; };
+		A39F04D74D315C0DE8B9122E /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B928FE9AC972845E605672 /* LibraryView.swift */; };
+		A66950FA31E90B1259C07E66 /* ShareController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3337A666378C16891D31BC5 /* ShareController.swift */; };
+		A70326EF376F814EC8770194 /* TSESIPTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9BC1D7B3D7360830994EE0 /* TSESIPTVApp.swift */; };
+		A77989DCB36955D3636EA3C0 /* PINPromptWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016F707F22F3554AC1044AFE /* PINPromptWindow.swift */; };
+		A8AC9168EBE316805C794D09 /* WelcomeFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6505881D0E4DD632406078BE /* WelcomeFlow.swift */; };
+		A8CBD44D2EFCB135155E1F7F /* PlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA161DD193A66598FE8D453 /* PlayerViewController.swift */; };
+		A8FE8A0F6F8E92FE25DF736D /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45AAD94CE74DB582218FDE8B /* TipJar.swift */; };
+		ABC3F9AE376C65B0A352E976 /* XtreamKit in Frameworks */ = {isa = PBXBuildFile; productRef = 762EA33AF32CD12278201433 /* XtreamKit */; };
+		AC53B4ECF466DC6DE451BC9B /* ContentProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31C042ECC6A8411E089CF75 /* ContentProvider.swift */; };
+		ACBDA03E9A41CD006F055483 /* PlayerOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56D1F779BA6D05BF4AB5BF3 /* PlayerOverlay.swift */; };
+		AF936E33ED13280E514130D8 /* WelcomeFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6505881D0E4DD632406078BE /* WelcomeFlow.swift */; };
+		B07AA9E81A7665D4DDAAA9C7 /* PlayerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF076BB50004B7FD6558B54E /* PlayerController.swift */; };
+		B0BEA5662F835DD373700D31 /* TSE-S IPTV Top Shelf.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 04F4A3EE8C73547F607EBE1B /* TSE-S IPTV Top Shelf.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B5477540898E4B80CA45A8C7 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF6CCCAFE13FE263C2BD250 /* HomeView.swift */; };
+		B6DCD761E101B2D4D4B9D4F9 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06110A1BF0E4E2CC437FC60B /* GuideView.swift */; };
+		B8248EBE2201C50BFAA7CBBF /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38427F83D47C142705E18E78 /* WidgetKit.framework */; };
+		B9526A10EBD820A4318DA94A /* TSESIPTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9BC1D7B3D7360830994EE0 /* TSESIPTVApp.swift */; };
+		B9D0B5656724CB355B3D8B80 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412FB619DE73D4CC08A6F02C /* Components.swift */; };
+		BA60C340125DEACA6A6F555D /* ShareKit in Frameworks */ = {isa = PBXBuildFile; productRef = FF2107C7D85D494C1368EB3D /* ShareKit */; };
+		BAA158D2F96CA035B4C9BB96 /* FFmpegEngine in Frameworks */ = {isa = PBXBuildFile; productRef = C3337EB3CE76AEA13287E925 /* FFmpegEngine */; };
+		BB5D509896F180B271C61E4D /* ShareKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7504C7C25A5935D5A444D516 /* ShareKit */; };
+		BD2132F6ACC9E11B648CCE8F /* ShareController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3337A666378C16891D31BC5 /* ShareController.swift */; };
+		BF5ECBB294DF3A7461E96343 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05EE32D2DDE619F355B65A2 /* AppConfig.swift */; };
+		BF7B9884A66DBF24A72CD149 /* RecordKit in Frameworks */ = {isa = PBXBuildFile; productRef = 057C0717FBE0F13FD8BD619D /* RecordKit */; };
+		C4212BCB4626ADBA44B9DAC3 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B928FE9AC972845E605672 /* LibraryView.swift */; };
+		C5C1F8E2041A7EBD0AC2F5E1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F922FF72808CBC8399C676 /* SettingsView.swift */; };
+		CE5EE0F8CB3B5EA6F3E25B58 /* TouchPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2D5684BBF532C78697B71D /* TouchPlayerViewController.swift */; };
+		CE6716F9DAAC282E8CF6D218 /* LicencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15241AD4DEC382BBC78E4A35 /* LicencesView.swift */; };
+		D22CFDCBCF19A6819DE5FBCA /* Licences in Resources */ = {isa = PBXBuildFile; fileRef = 181185CF83CA81055B433B8B /* Licences */; };
+		D23629B510DCAD6539FF937D /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412FB619DE73D4CC08A6F02C /* Components.swift */; };
+		DA1CF1D66E4D748E01E543F4 /* LicencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15241AD4DEC382BBC78E4A35 /* LicencesView.swift */; };
+		DA8393A52ED0DD40C99F2215 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6D968EDF28117AAEA4681BA /* Assets.xcassets */; };
+		DE5E7D7D658D38BC628FE69C /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B928FE9AC972845E605672 /* LibraryView.swift */; };
+		DE66925D83C71654B0BAD5BF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F922FF72808CBC8399C676 /* SettingsView.swift */; };
+		E01A8320E0E682B759A510B0 /* LiveTVView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795975A138B829E8E69497AE /* LiveTVView.swift */; };
+		E0E16528E8128B342774B735 /* ShareController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3337A666378C16891D31BC5 /* ShareController.swift */; };
+		E0FA4E848C5F45A5D0689868 /* LiveTVView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795975A138B829E8E69497AE /* LiveTVView.swift */; };
+		E15BC57658C2A6914C162111 /* TouchPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2D5684BBF532C78697B71D /* TouchPlayerViewController.swift */; };
+		E3C3110E3766E43F8648203E /* ShareController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3337A666378C16891D31BC5 /* ShareController.swift */; };
+		E72D3A44875721B634628799 /* LiveTVView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795975A138B829E8E69497AE /* LiveTVView.swift */; };
+		E7446C03ACCEA03E4D4CF706 /* TSESWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DBE28B133C406C39F6C29F8 /* TSESWidget.swift */; };
+		EBF60B553E1CAC17BAEF8039 /* PlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 383BF68C46F7F82F16C88B1C /* PlayerKit */; };
+		EC36CC50BFFA598CC2C33DC8 /* PlayerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF076BB50004B7FD6558B54E /* PlayerController.swift */; };
+		ECA2C98744805CC8E8615440 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412FB619DE73D4CC08A6F02C /* Components.swift */; };
+		ED159562668DE7A85AFE1CF6 /* Licences in Resources */ = {isa = PBXBuildFile; fileRef = 181185CF83CA81055B433B8B /* Licences */; };
+		ED6E72428B4B622CB7CC7250 /* PlayerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF076BB50004B7FD6558B54E /* PlayerController.swift */; };
+		F305BB82DE8272A3AF1B238C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73E7C2E5FA0578F5C72200E /* AppModel.swift */; };
+		F997D5F8576A8025866B2871 /* LicencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15241AD4DEC382BBC78E4A35 /* LicencesView.swift */; };
+		F9B46040D1F4652A34C75C86 /* PlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = A7F4CD85F1D65FB7FC3CA436 /* PlayerKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3A1D769108591E64871CAD52 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A9BD930B51A280B7D59EE15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1F9ADFF43024F47A63E847FA;
+			remoteInfo = "TSE-S IPTV";
+		};
+		3FD1EAE004EC595E7FAC1982 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A9BD930B51A280B7D59EE15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 24ED9E442F2C40BA4ED2D837;
+			remoteInfo = "TSE-S IPTV Top Shelf";
+		};
+		7D15BCDA44BD669E34D0ECA8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A9BD930B51A280B7D59EE15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1321AFAE422CEBD9B54723D;
+			remoteInfo = "TSE-S IPTV Widget";
+		};
+		882E3B40B7095CE807253FED /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A9BD930B51A280B7D59EE15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 24ED9E442F2C40BA4ED2D837;
+			remoteInfo = "TSE-S IPTV Top Shelf";
+		};
+		9FE539F5B7B81585276B8F4A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A9BD930B51A280B7D59EE15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8BD59292FDDF98BD613195BD;
+			remoteInfo = "TSE-S IPTV App Store";
+		};
+		C86445192A15D98E4336E8BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A9BD930B51A280B7D59EE15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1321AFAE422CEBD9B54723D;
+			remoteInfo = "TSE-S IPTV Widget";
+		};
+		EAB6DD81C4ECEDC3E431FAE8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A9BD930B51A280B7D59EE15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CC195C12AAAE1BCE9453F167;
+			remoteInfo = "TSE-S IPTV Mobile";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2129115E747DA38CE202D099 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B0BEA5662F835DD373700D31 /* TSE-S IPTV Top Shelf.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		27C0FF6B47EF88FB5578184B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7600FA7E2956EEB12BE568BF /* TSE-S IPTV Widget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		324A8176D9636BC0DFA11E9B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3E5273982D40692ABE497561 /* TSE-S IPTV Top Shelf.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A7264FA5AD5FC3173638BC1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3D481D6F067708923EC613D5 /* TSE-S IPTV Widget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		016F707F22F3554AC1044AFE /* PINPromptWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINPromptWindow.swift; sourceTree = "<group>"; };
+		024A677776BDE72FF2589451 /* TSE-S IPTV Mobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "TSE-S IPTV Mobile.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0344567414FC704762EB78D6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		04F4A3EE8C73547F607EBE1B /* TSE-S IPTV Top Shelf.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "TSE-S IPTV Top Shelf.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		06110A1BF0E4E2CC437FC60B /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
+		070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "TSE-S-IPTV-Mobile.xcconfig"; sourceTree = "<group>"; };
+		0C29DCF116C51B8BA52055EA /* TSE-S-Dock.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "TSE-S-Dock.xcconfig"; sourceTree = "<group>"; };
+		0C8B3E98AC1628A1CC3475B8 /* TSE-S IPTV App Store UITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "TSE-S IPTV App Store UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		15241AD4DEC382BBC78E4A35 /* LicencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicencesView.swift; sourceTree = "<group>"; };
+		181185CF83CA81055B433B8B /* Licences */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Licences; sourceTree = SOURCE_ROOT; };
+		19D71251BAAC93C3804FAF22 /* TSESCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TSESCore; path = ../packages/TSESCore; sourceTree = SOURCE_ROOT; };
+		2AAB251F2A2E9BDCAA634135 /* TipJar.storekit */ = {isa = PBXFileReference; path = TipJar.storekit; sourceTree = "<group>"; };
+		2D2F62C142B5A698F3D41A49 /* DockModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockModel.swift; sourceTree = "<group>"; };
+		2DBE28B133C406C39F6C29F8 /* TSESWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSESWidget.swift; sourceTree = "<group>"; };
+		2FF6CCCAFE13FE263C2BD250 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		38427F83D47C142705E18E78 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		3A9BC1D7B3D7360830994EE0 /* TSESIPTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSESIPTVApp.swift; sourceTree = "<group>"; };
+		3FA161DD193A66598FE8D453 /* PlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewController.swift; sourceTree = "<group>"; };
+		405C6DA668E66E9563421AC0 /* TSE-S-IPTV-TopShelf.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "TSE-S-IPTV-TopShelf.xcconfig"; sourceTree = "<group>"; };
+		412FB619DE73D4CC08A6F02C /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		45AAD94CE74DB582218FDE8B /* TipJar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJar.swift; sourceTree = "<group>"; };
+		47A0A2DC21A02E4AB1ABBAEE /* TSE-S IPTV App Store.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "TSE-S IPTV App Store.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B2D5684BBF532C78697B71D /* TouchPlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchPlayerViewController.swift; sourceTree = "<group>"; };
+		4CDF1DAEC53B6BC2A66A6C6E /* Release-Full.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Release-Full.xcconfig"; sourceTree = "<group>"; };
+		51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "TSE-S-IPTV-UITests.xcconfig"; sourceTree = "<group>"; };
+		51FEFC29FFA8B0FC9291FC3C /* TVServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = TVServices.framework; path = System/Library/Frameworks/TVServices.framework; sourceTree = SDKROOT; };
+		6505881D0E4DD632406078BE /* WelcomeFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeFlow.swift; sourceTree = "<group>"; };
+		6E27016699F93829BC19DA50 /* TSE-S Dock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TSE-S Dock.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		795975A138B829E8E69497AE /* LiveTVView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTVView.swift; sourceTree = "<group>"; };
+		8ABE8DE1AD17DECA59FBC05E /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		8FAEAFBC12514E294AD181D0 /* Release-AppStore.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Release-AppStore.xcconfig"; sourceTree = "<group>"; };
+		92139B158F57A2AF2779B1F9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		92A811FF1ADE4F65D3DC4489 /* TSE-S IPTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "TSE-S IPTV.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "TSE-S-IPTV.xcconfig"; sourceTree = "<group>"; };
+		9BCC3AFCC8E69083E4B5A710 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9CA20ECF658A7253B3F1D30C /* TSE-S IPTV UITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "TSE-S IPTV UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E36E4E7130AA09D9D3E9062 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		AF076BB50004B7FD6558B54E /* PlayerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerController.swift; sourceTree = "<group>"; };
+		B9F922FF72808CBC8399C676 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C014E27CD3E2CC4CD04B8FED /* TSE-S IPTV Widget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "TSE-S IPTV Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3337A666378C16891D31BC5 /* ShareController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareController.swift; sourceTree = "<group>"; };
+		C6B928FE9AC972845E605672 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		C6D968EDF28117AAEA4681BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C87FC0C03CADA6AC728A3936 /* TSESDockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSESDockApp.swift; sourceTree = "<group>"; };
+		CB4168FBCEC23AD730FCBB43 /* MobileUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileUITests.swift; sourceTree = "<group>"; };
+		D31C042ECC6A8411E089CF75 /* ContentProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentProvider.swift; sourceTree = "<group>"; };
+		D55FA65CB1205336693A4DB6 /* FilmsSeriesViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmsSeriesViews.swift; sourceTree = "<group>"; };
+		D82437144E51C01D4ED0C556 /* TSE-S-IPTV-Widget.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "TSE-S-IPTV-Widget.xcconfig"; sourceTree = "<group>"; };
+		E05EE32D2DDE619F355B65A2 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		E69FCE25F0E734A1041B1AD8 /* TSESIPTVUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSESIPTVUITests.swift; sourceTree = "<group>"; };
+		EF1ADC889DE8786ECC0E6E64 /* TSE-S IPTV Mobile App Store.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "TSE-S IPTV Mobile App Store.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F45098ECC5CA816D07821CA6 /* TipJar-Mobile.storekit */ = {isa = PBXFileReference; path = "TipJar-Mobile.storekit"; sourceTree = "<group>"; };
+		F56D1F779BA6D05BF4AB5BF3 /* PlayerOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerOverlay.swift; sourceTree = "<group>"; };
+		F73E7C2E5FA0578F5C72200E /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		F7DB7547CB15E1C108A4834C /* TSE-S IPTV Mobile UITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "TSE-S IPTV Mobile UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		138477AB790D55048F45E224 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A319BE57CE04E695F3750307 /* CatalogStore in Frameworks */,
+				B8248EBE2201C50BFAA7CBBF /* WidgetKit.framework in Frameworks */,
+				563F5AF25DB58C6ADE8FEFCB /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		43E137C5CF10C54F173C71D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				770FDE39DCB42C819C25A540 /* CatalogStore in Frameworks */,
+				7B146B981A82E1027B5C6BB1 /* TVServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		84329AD6D0C6C685465061C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A8EDF91AF1E8B98BB3C1D60 /* XtreamKit in Frameworks */,
+				95E220E65BC5BD46FEC4B4E0 /* CatalogStore in Frameworks */,
+				2555E51DF7D1A65BFA1D8385 /* PlayerKit in Frameworks */,
+				7D15588639069517F2C25588 /* RecordKit in Frameworks */,
+				BA60C340125DEACA6A6F555D /* ShareKit in Frameworks */,
+				6E141291DE4633F1591E9D33 /* FFmpegEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		86A80FD054A13377DF7F4F07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D1154C3872FD392380062A3 /* XtreamKit in Frameworks */,
+				83D37110EF83DB8F7E0B5DBA /* RecordKit in Frameworks */,
+				48252CF5BC3D71DE0960D751 /* ShareKit in Frameworks */,
+				0F72D5A2E5B3889BE69547AF /* MediaRemux in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BACCB07098C0436E8AFA5BAF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62EA6C7E2DB5C1919629FDBD /* XtreamKit in Frameworks */,
+				9AE230653AEBEE235AA18AF4 /* CatalogStore in Frameworks */,
+				F9B46040D1F4652A34C75C86 /* PlayerKit in Frameworks */,
+				0D701184FC89E7078D396A9E /* RecordKit in Frameworks */,
+				BB5D509896F180B271C61E4D /* ShareKit in Frameworks */,
+				BAA158D2F96CA035B4C9BB96 /* FFmpegEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D14D632FB47F81D3FBE5AACD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CAC3AD141E0F276E93A07A3 /* XtreamKit in Frameworks */,
+				78608E802302CFED5B1BD168 /* CatalogStore in Frameworks */,
+				EBF60B553E1CAC17BAEF8039 /* PlayerKit in Frameworks */,
+				BF7B9884A66DBF24A72CD149 /* RecordKit in Frameworks */,
+				190C9E1BDBD18E93B8349D81 /* ShareKit in Frameworks */,
+				24399A016339BAA7B3A5662F /* FFmpegEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DED95239805FEEFD85038E86 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ABC3F9AE376C65B0A352E976 /* XtreamKit in Frameworks */,
+				6B760134734236112AA77E9F /* CatalogStore in Frameworks */,
+				61EC819E031119FBADE16884 /* PlayerKit in Frameworks */,
+				7219665BE00534FDD122EB87 /* RecordKit in Frameworks */,
+				784AAA41278CD4586D48C825 /* ShareKit in Frameworks */,
+				4F0C066380603932C9A7E733 /* FFmpegEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0D9043071335640B87029E17 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9BCC3AFCC8E69083E4B5A710 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1D6B8E6A9D1FB1C7D99677F3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0344567414FC704762EB78D6 /* SwiftUI.framework */,
+				51FEFC29FFA8B0FC9291FC3C /* TVServices.framework */,
+				38427F83D47C142705E18E78 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2D7144A23E63185089FC82FA /* TSE-S-IPTV-UITests */ = {
+			isa = PBXGroup;
+			children = (
+				E69FCE25F0E734A1041B1AD8 /* TSESIPTVUITests.swift */,
+			);
+			path = "TSE-S-IPTV-UITests";
+			sourceTree = "<group>";
+		};
+		39F4EAAE576C77D0FAA768D6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E05EE32D2DDE619F355B65A2 /* AppConfig.swift */,
+				F73E7C2E5FA0578F5C72200E /* AppModel.swift */,
+				C3337A666378C16891D31BC5 /* ShareController.swift */,
+				45AAD94CE74DB582218FDE8B /* TipJar.swift */,
+				3A9BC1D7B3D7360830994EE0 /* TSESIPTVApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		485601E6AD9CAF12217CA7B6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				92139B158F57A2AF2779B1F9 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4E679B20CECDC83BBD893A42 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				19D71251BAAC93C3804FAF22 /* TSESCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		629ACA7928D9A89D7A98E4E9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C6D968EDF28117AAEA4681BA /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		6F8395249E9C3F11C47D8F37 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				AF076BB50004B7FD6558B54E /* PlayerController.swift */,
+				F56D1F779BA6D05BF4AB5BF3 /* PlayerOverlay.swift */,
+				3FA161DD193A66598FE8D453 /* PlayerViewController.swift */,
+				4B2D5684BBF532C78697B71D /* TouchPlayerViewController.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		740617FE99F6D81204E57383 /* TSE-S-IPTV-Widget */ = {
+			isa = PBXGroup;
+			children = (
+				2DBE28B133C406C39F6C29F8 /* TSESWidget.swift */,
+			);
+			path = "TSE-S-IPTV-Widget";
+			sourceTree = "<group>";
+		};
+		78241FBE50669D40C87B4AEE = {
+			isa = PBXGroup;
+			children = (
+				F811B49F8A9677B4C0AF2078 /* Config */,
+				4E679B20CECDC83BBD893A42 /* Packages */,
+				BF6EB0209BD9177EF4FBB52E /* TSE-S-Dock */,
+				C4C32FFF08F92845E9453087 /* TSE-S-IPTV */,
+				F64C3423523CDC4E5E665ED2 /* TSE-S-IPTV-Mobile */,
+				F85C3BC2A2B3F13A6EB3CAA2 /* TSE-S-IPTV-Mobile-UITests */,
+				E1247F1ED33ED2E75863F4E7 /* TSE-S-IPTV-TopShelf */,
+				2D7144A23E63185089FC82FA /* TSE-S-IPTV-UITests */,
+				740617FE99F6D81204E57383 /* TSE-S-IPTV-Widget */,
+				181185CF83CA81055B433B8B /* Licences */,
+				1D6B8E6A9D1FB1C7D99677F3 /* Frameworks */,
+				E79189AD3C7FC9C74C060708 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BF6EB0209BD9177EF4FBB52E /* TSE-S-Dock */ = {
+			isa = PBXGroup;
+			children = (
+				0D9043071335640B87029E17 /* Resources */,
+				2D2F62C142B5A698F3D41A49 /* DockModel.swift */,
+				C87FC0C03CADA6AC728A3936 /* TSESDockApp.swift */,
+			);
+			path = "TSE-S-Dock";
+			sourceTree = "<group>";
+		};
+		C4C32FFF08F92845E9453087 /* TSE-S-IPTV */ = {
+			isa = PBXGroup;
+			children = (
+				39F4EAAE576C77D0FAA768D6 /* App */,
+				6F8395249E9C3F11C47D8F37 /* Player */,
+				485601E6AD9CAF12217CA7B6 /* Resources */,
+				CD5D33CBD5C7A1859684380C /* Views */,
+			);
+			path = "TSE-S-IPTV";
+			sourceTree = "<group>";
+		};
+		CD5D33CBD5C7A1859684380C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				412FB619DE73D4CC08A6F02C /* Components.swift */,
+				D55FA65CB1205336693A4DB6 /* FilmsSeriesViews.swift */,
+				06110A1BF0E4E2CC437FC60B /* GuideView.swift */,
+				2FF6CCCAFE13FE263C2BD250 /* HomeView.swift */,
+				C6B928FE9AC972845E605672 /* LibraryView.swift */,
+				15241AD4DEC382BBC78E4A35 /* LicencesView.swift */,
+				795975A138B829E8E69497AE /* LiveTVView.swift */,
+				016F707F22F3554AC1044AFE /* PINPromptWindow.swift */,
+				9E36E4E7130AA09D9D3E9062 /* RootView.swift */,
+				B9F922FF72808CBC8399C676 /* SettingsView.swift */,
+				6505881D0E4DD632406078BE /* WelcomeFlow.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E1247F1ED33ED2E75863F4E7 /* TSE-S-IPTV-TopShelf */ = {
+			isa = PBXGroup;
+			children = (
+				D31C042ECC6A8411E089CF75 /* ContentProvider.swift */,
+			);
+			path = "TSE-S-IPTV-TopShelf";
+			sourceTree = "<group>";
+		};
+		E79189AD3C7FC9C74C060708 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6E27016699F93829BC19DA50 /* TSE-S Dock.app */,
+				0C8B3E98AC1628A1CC3475B8 /* TSE-S IPTV App Store UITests.xctest */,
+				47A0A2DC21A02E4AB1ABBAEE /* TSE-S IPTV App Store.app */,
+				EF1ADC889DE8786ECC0E6E64 /* TSE-S IPTV Mobile App Store.app */,
+				F7DB7547CB15E1C108A4834C /* TSE-S IPTV Mobile UITests.xctest */,
+				024A677776BDE72FF2589451 /* TSE-S IPTV Mobile.app */,
+				04F4A3EE8C73547F607EBE1B /* TSE-S IPTV Top Shelf.appex */,
+				9CA20ECF658A7253B3F1D30C /* TSE-S IPTV UITests.xctest */,
+				C014E27CD3E2CC4CD04B8FED /* TSE-S IPTV Widget.appex */,
+				92A811FF1ADE4F65D3DC4489 /* TSE-S IPTV.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F64C3423523CDC4E5E665ED2 /* TSE-S-IPTV-Mobile */ = {
+			isa = PBXGroup;
+			children = (
+				629ACA7928D9A89D7A98E4E9 /* Resources */,
+			);
+			path = "TSE-S-IPTV-Mobile";
+			sourceTree = "<group>";
+		};
+		F811B49F8A9677B4C0AF2078 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				8ABE8DE1AD17DECA59FBC05E /* Debug.xcconfig */,
+				8FAEAFBC12514E294AD181D0 /* Release-AppStore.xcconfig */,
+				4CDF1DAEC53B6BC2A66A6C6E /* Release-Full.xcconfig */,
+				F45098ECC5CA816D07821CA6 /* TipJar-Mobile.storekit */,
+				2AAB251F2A2E9BDCAA634135 /* TipJar.storekit */,
+				0C29DCF116C51B8BA52055EA /* TSE-S-Dock.xcconfig */,
+				070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */,
+				405C6DA668E66E9563421AC0 /* TSE-S-IPTV-TopShelf.xcconfig */,
+				51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */,
+				D82437144E51C01D4ED0C556 /* TSE-S-IPTV-Widget.xcconfig */,
+				95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		F85C3BC2A2B3F13A6EB3CAA2 /* TSE-S-IPTV-Mobile-UITests */ = {
+			isa = PBXGroup;
+			children = (
+				CB4168FBCEC23AD730FCBB43 /* MobileUITests.swift */,
+			);
+			path = "TSE-S-IPTV-Mobile-UITests";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		005A454FE0CEEC19B75AB727 /* TSE-S IPTV Mobile App Store */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6DA82B29E4F260C203BB7ACD /* Build configuration list for PBXNativeTarget "TSE-S IPTV Mobile App Store" */;
+			buildPhases = (
+				B766941C2E8407EED4420F07 /* Sources */,
+				15D27B9028B2FE4738C55255 /* Resources */,
+				D14D632FB47F81D3FBE5AACD /* Frameworks */,
+				27C0FF6B47EF88FB5578184B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A8880907EE8D47A37F158D10 /* PBXTargetDependency */,
+			);
+			name = "TSE-S IPTV Mobile App Store";
+			packageProductDependencies = (
+				9446FE4E0A237922D764AFF4 /* XtreamKit */,
+				017A023F8D14B7CFF2168423 /* CatalogStore */,
+				383BF68C46F7F82F16C88B1C /* PlayerKit */,
+				057C0717FBE0F13FD8BD619D /* RecordKit */,
+				313A491C71B6524743CA8584 /* ShareKit */,
+				886D92BFDB8943AD8DB28296 /* FFmpegEngine */,
+			);
+			productName = "TSE-S IPTV Mobile App Store";
+			productReference = EF1ADC889DE8786ECC0E6E64 /* TSE-S IPTV Mobile App Store.app */;
+			productType = "com.apple.product-type.application";
+		};
+		08E8376021A68A1DB5D912D4 /* TSE-S IPTV Mobile UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5DD5D0C5046665A4A7E0392 /* Build configuration list for PBXNativeTarget "TSE-S IPTV Mobile UITests" */;
+			buildPhases = (
+				2CAB9E04DAA13820595A514B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				16937345F8570E01581E98C8 /* PBXTargetDependency */,
+			);
+			name = "TSE-S IPTV Mobile UITests";
+			packageProductDependencies = (
+			);
+			productName = "TSE-S IPTV Mobile UITests";
+			productReference = F7DB7547CB15E1C108A4834C /* TSE-S IPTV Mobile UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		0C3353A23611B82BD963C3EB /* TSE-S IPTV App Store UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6BDE52BC7DFFF614F248DCFD /* Build configuration list for PBXNativeTarget "TSE-S IPTV App Store UITests" */;
+			buildPhases = (
+				0771FC58793B8CD8552F1AAD /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F7A0F8E082B2F585898FF3C1 /* PBXTargetDependency */,
+			);
+			name = "TSE-S IPTV App Store UITests";
+			packageProductDependencies = (
+			);
+			productName = "TSE-S IPTV App Store UITests";
+			productReference = 0C8B3E98AC1628A1CC3475B8 /* TSE-S IPTV App Store UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		1F9ADFF43024F47A63E847FA /* TSE-S IPTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1DC7F3D781FD113F2136A6BA /* Build configuration list for PBXNativeTarget "TSE-S IPTV" */;
+			buildPhases = (
+				6630E8A80B34763146935D5D /* Sources */,
+				A31E83080F844E9C005492A4 /* Resources */,
+				BACCB07098C0436E8AFA5BAF /* Frameworks */,
+				324A8176D9636BC0DFA11E9B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				483F2D00B0CFD900618D70B8 /* PBXTargetDependency */,
+			);
+			name = "TSE-S IPTV";
+			packageProductDependencies = (
+				AE42EF57D4C9400A4B597615 /* XtreamKit */,
+				D880C57914E549D4913B6972 /* CatalogStore */,
+				A7F4CD85F1D65FB7FC3CA436 /* PlayerKit */,
+				515D12BCDC5F5163A42F57B3 /* RecordKit */,
+				7504C7C25A5935D5A444D516 /* ShareKit */,
+				C3337EB3CE76AEA13287E925 /* FFmpegEngine */,
+			);
+			productName = "TSE-S IPTV";
+			productReference = 92A811FF1ADE4F65D3DC4489 /* TSE-S IPTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+		24ED9E442F2C40BA4ED2D837 /* TSE-S IPTV Top Shelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F2B564D2F46C22359F64E7F /* Build configuration list for PBXNativeTarget "TSE-S IPTV Top Shelf" */;
+			buildPhases = (
+				A50E7EEDC0E093D23C26992F /* Sources */,
+				43E137C5CF10C54F173C71D4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TSE-S IPTV Top Shelf";
+			packageProductDependencies = (
+				0600C6573948E1490D3068FD /* CatalogStore */,
+			);
+			productName = "TSE-S IPTV Top Shelf";
+			productReference = 04F4A3EE8C73547F607EBE1B /* TSE-S IPTV Top Shelf.appex */;
+			productType = "com.apple.product-type.tv-app-extension";
+		};
+		2908BDA03195DE10F84965A4 /* TSE-S Dock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04F3995B4228FB0A0B7679B4 /* Build configuration list for PBXNativeTarget "TSE-S Dock" */;
+			buildPhases = (
+				4B787780ED40FFE31A4EF351 /* Sources */,
+				899F3A7B14C8AF1B95BBC09E /* Resources */,
+				86A80FD054A13377DF7F4F07 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TSE-S Dock";
+			packageProductDependencies = (
+				C1B7151E969AA272F01DEB11 /* XtreamKit */,
+				DC37B7140B0AA903A8E38267 /* RecordKit */,
+				175C7ED51CA8011A64B67EDE /* ShareKit */,
+				82963F7018B16E2ECE8897AB /* MediaRemux */,
+			);
+			productName = "TSE-S Dock";
+			productReference = 6E27016699F93829BC19DA50 /* TSE-S Dock.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8BD59292FDDF98BD613195BD /* TSE-S IPTV App Store */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D81A559E34484635812D51A6 /* Build configuration list for PBXNativeTarget "TSE-S IPTV App Store" */;
+			buildPhases = (
+				EBC1743AFB067FF1797C5978 /* Sources */,
+				F80D04E4E49B04435B1C20DE /* Resources */,
+				84329AD6D0C6C685465061C5 /* Frameworks */,
+				2129115E747DA38CE202D099 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8E7E9D89D37E5179B25B7AA4 /* PBXTargetDependency */,
+			);
+			name = "TSE-S IPTV App Store";
+			packageProductDependencies = (
+				9A13D5230D0C13859CC9EB36 /* XtreamKit */,
+				6055B4DA8E6CF0829574DFB6 /* CatalogStore */,
+				4C521883C496CD7F7BBBBCA9 /* PlayerKit */,
+				2049DA62DB86CC55CEE36C2D /* RecordKit */,
+				FF2107C7D85D494C1368EB3D /* ShareKit */,
+				5B786FE5908A2F363B0B9DCC /* FFmpegEngine */,
+			);
+			productName = "TSE-S IPTV App Store";
+			productReference = 47A0A2DC21A02E4AB1ABBAEE /* TSE-S IPTV App Store.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9C674288E6303C9256279588 /* TSE-S IPTV UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F79A76C09F2C7AFF84B9354D /* Build configuration list for PBXNativeTarget "TSE-S IPTV UITests" */;
+			buildPhases = (
+				D3B84C44E031C41C41BB2A98 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D89308597824ED98BE9E633A /* PBXTargetDependency */,
+			);
+			name = "TSE-S IPTV UITests";
+			packageProductDependencies = (
+			);
+			productName = "TSE-S IPTV UITests";
+			productReference = 9CA20ECF658A7253B3F1D30C /* TSE-S IPTV UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CC195C12AAAE1BCE9453F167 /* TSE-S IPTV Mobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6095C593502AFABAE7051381 /* Build configuration list for PBXNativeTarget "TSE-S IPTV Mobile" */;
+			buildPhases = (
+				F35E8E3CFBA52C2F07537EC7 /* Sources */,
+				B3EC92EA9A024A3B9E02FDD2 /* Resources */,
+				DED95239805FEEFD85038E86 /* Frameworks */,
+				9A7264FA5AD5FC3173638BC1 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				240C7AA5F7B4497123C35124 /* PBXTargetDependency */,
+			);
+			name = "TSE-S IPTV Mobile";
+			packageProductDependencies = (
+				762EA33AF32CD12278201433 /* XtreamKit */,
+				D611A691A4E81B3FEEB5EADA /* CatalogStore */,
+				10BC40FE35786DA88B27D31E /* PlayerKit */,
+				618D4443E19BCF8B35627F3F /* RecordKit */,
+				344AAFB679AE7E714839FC7E /* ShareKit */,
+				F6CF5C9D1B0391226218D4C9 /* FFmpegEngine */,
+			);
+			productName = "TSE-S IPTV Mobile";
+			productReference = 024A677776BDE72FF2589451 /* TSE-S IPTV Mobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F1321AFAE422CEBD9B54723D /* TSE-S IPTV Widget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C877186E3F867D2EAC7530BE /* Build configuration list for PBXNativeTarget "TSE-S IPTV Widget" */;
+			buildPhases = (
+				310F5AFA07B7275A990D45D2 /* Sources */,
+				138477AB790D55048F45E224 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TSE-S IPTV Widget";
+			packageProductDependencies = (
+				0649D6FE934314B402A3FDCD /* CatalogStore */,
+			);
+			productName = "TSE-S IPTV Widget";
+			productReference = C014E27CD3E2CC4CD04B8FED /* TSE-S IPTV Widget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1A9BD930B51A280B7D59EE15 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					005A454FE0CEEC19B75AB727 = {
+						ProvisioningStyle = Automatic;
+					};
+					08E8376021A68A1DB5D912D4 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = CC195C12AAAE1BCE9453F167;
+					};
+					0C3353A23611B82BD963C3EB = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 8BD59292FDDF98BD613195BD;
+					};
+					1F9ADFF43024F47A63E847FA = {
+						ProvisioningStyle = Automatic;
+					};
+					24ED9E442F2C40BA4ED2D837 = {
+						ProvisioningStyle = Automatic;
+					};
+					2908BDA03195DE10F84965A4 = {
+						ProvisioningStyle = Automatic;
+					};
+					8BD59292FDDF98BD613195BD = {
+						ProvisioningStyle = Automatic;
+					};
+					9C674288E6303C9256279588 = {
+						ProvisioningStyle = Automatic;
+					};
+					CC195C12AAAE1BCE9453F167 = {
+						ProvisioningStyle = Automatic;
+					};
+					F1321AFAE422CEBD9B54723D = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 3FF3DEDF1871F51D92B13121 /* Build configuration list for PBXProject "TSE-S-IPTV" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 78241FBE50669D40C87B4AEE;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				87AA3C6C26293FD1D9A348F1 /* XCLocalSwiftPackageReference "../packages/TSESCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E79189AD3C7FC9C74C060708 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1F9ADFF43024F47A63E847FA /* TSE-S IPTV */,
+				8BD59292FDDF98BD613195BD /* TSE-S IPTV App Store */,
+				24ED9E442F2C40BA4ED2D837 /* TSE-S IPTV Top Shelf */,
+				CC195C12AAAE1BCE9453F167 /* TSE-S IPTV Mobile */,
+				005A454FE0CEEC19B75AB727 /* TSE-S IPTV Mobile App Store */,
+				F1321AFAE422CEBD9B54723D /* TSE-S IPTV Widget */,
+				08E8376021A68A1DB5D912D4 /* TSE-S IPTV Mobile UITests */,
+				2908BDA03195DE10F84965A4 /* TSE-S Dock */,
+				9C674288E6303C9256279588 /* TSE-S IPTV UITests */,
+				0C3353A23611B82BD963C3EB /* TSE-S IPTV App Store UITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		15D27B9028B2FE4738C55255 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83A146DD3B2A9CD9CA6FB871 /* Assets.xcassets in Resources */,
+				621CA6BC04B3492A6F197070 /* Licences in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		899F3A7B14C8AF1B95BBC09E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				93DC00B8A48AB33EFB340539 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A31E83080F844E9C005492A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15F5E130FA9A7E741DD9E4C5 /* Assets.xcassets in Resources */,
+				D22CFDCBCF19A6819DE5FBCA /* Licences in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3EC92EA9A024A3B9E02FDD2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA8393A52ED0DD40C99F2215 /* Assets.xcassets in Resources */,
+				6F28AF957A07B8B148B1B0F7 /* Licences in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F80D04E4E49B04435B1C20DE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39B535815C56278DD2558E27 /* Assets.xcassets in Resources */,
+				ED159562668DE7A85AFE1CF6 /* Licences in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0771FC58793B8CD8552F1AAD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				995FF5A3A007089E8641C395 /* TSESIPTVUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2CAB9E04DAA13820595A514B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				029CD8A0AAFA0C0B71896BA9 /* MobileUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		310F5AFA07B7275A990D45D2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7446C03ACCEA03E4D4CF706 /* TSESWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B787780ED40FFE31A4EF351 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A020C4D89AB2EAD34957EFAF /* DockModel.swift in Sources */,
+				854D96B26E0A67E8BB7EA0AB /* TSESDockApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6630E8A80B34763146935D5D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4DE7ACD5EBE9AB3F34074AFD /* AppConfig.swift in Sources */,
+				8EA91028FB16F5C80BB101E8 /* AppModel.swift in Sources */,
+				6C5A70D34A4FFFBB90A3B944 /* Components.swift in Sources */,
+				1EB4E0A1C43E59AA95D2FA4A /* FilmsSeriesViews.swift in Sources */,
+				912DD15025F0B9DEC66C0399 /* GuideView.swift in Sources */,
+				79ABCB22E1C0904D312ED1F8 /* HomeView.swift in Sources */,
+				DE5E7D7D658D38BC628FE69C /* LibraryView.swift in Sources */,
+				70545829AF9EB910716FF6B8 /* LicencesView.swift in Sources */,
+				E72D3A44875721B634628799 /* LiveTVView.swift in Sources */,
+				A77989DCB36955D3636EA3C0 /* PINPromptWindow.swift in Sources */,
+				EC36CC50BFFA598CC2C33DC8 /* PlayerController.swift in Sources */,
+				ACBDA03E9A41CD006F055483 /* PlayerOverlay.swift in Sources */,
+				19946B2508B5E98005DC87DB /* PlayerViewController.swift in Sources */,
+				07BD2515752D0AD597179ABD /* RootView.swift in Sources */,
+				526C9423E9C58A93D78719E2 /* SettingsView.swift in Sources */,
+				BD2132F6ACC9E11B648CCE8F /* ShareController.swift in Sources */,
+				A70326EF376F814EC8770194 /* TSESIPTVApp.swift in Sources */,
+				7CAB308212805F646587E4A5 /* TipJar.swift in Sources */,
+				22A5D73EEAB4878CD3376A7F /* TouchPlayerViewController.swift in Sources */,
+				A29C6216371D352765EB73E9 /* WelcomeFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50E7EEDC0E093D23C26992F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC53B4ECF466DC6DE451BC9B /* ContentProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B766941C2E8407EED4420F07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33B97494D5110730266F6B14 /* AppConfig.swift in Sources */,
+				9A07B14C1A2AC40BDB0B3803 /* AppModel.swift in Sources */,
+				ECA2C98744805CC8E8615440 /* Components.swift in Sources */,
+				9BAD43EB54E4054E43E4F0EA /* FilmsSeriesViews.swift in Sources */,
+				499C4CE824C594C7F0A84E8F /* GuideView.swift in Sources */,
+				2459114CDFE1F253921E2CB4 /* HomeView.swift in Sources */,
+				A39F04D74D315C0DE8B9122E /* LibraryView.swift in Sources */,
+				F997D5F8576A8025866B2871 /* LicencesView.swift in Sources */,
+				92010CEBC93405A8897F22D7 /* LiveTVView.swift in Sources */,
+				17DA5CCA2D5C360B199F86C1 /* PINPromptWindow.swift in Sources */,
+				5FEC46B81A824404C830EA67 /* PlayerController.swift in Sources */,
+				50A772FA49D159D07192DD8E /* PlayerOverlay.swift in Sources */,
+				763730953AE91B870579AE08 /* PlayerViewController.swift in Sources */,
+				56BEE41ED7240B0EE944DD6F /* RootView.swift in Sources */,
+				C5C1F8E2041A7EBD0AC2F5E1 /* SettingsView.swift in Sources */,
+				A66950FA31E90B1259C07E66 /* ShareController.swift in Sources */,
+				2C34541BF6471BC58318A172 /* TSESIPTVApp.swift in Sources */,
+				700E2361053038261738BE6D /* TipJar.swift in Sources */,
+				197DB39E71FDA0C32970C8AE /* TouchPlayerViewController.swift in Sources */,
+				47FA63F57708F1089B7FEFFE /* WelcomeFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D3B84C44E031C41C41BB2A98 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89B7C21D65F2D26155B714D7 /* TSESIPTVUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EBC1743AFB067FF1797C5978 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF5ECBB294DF3A7461E96343 /* AppConfig.swift in Sources */,
+				F305BB82DE8272A3AF1B238C /* AppModel.swift in Sources */,
+				B9D0B5656724CB355B3D8B80 /* Components.swift in Sources */,
+				89294ADC54F121BCDD030256 /* FilmsSeriesViews.swift in Sources */,
+				B6DCD761E101B2D4D4B9D4F9 /* GuideView.swift in Sources */,
+				B5477540898E4B80CA45A8C7 /* HomeView.swift in Sources */,
+				C4212BCB4626ADBA44B9DAC3 /* LibraryView.swift in Sources */,
+				DA1CF1D66E4D748E01E543F4 /* LicencesView.swift in Sources */,
+				E0FA4E848C5F45A5D0689868 /* LiveTVView.swift in Sources */,
+				69BA253B39386503861BB862 /* PINPromptWindow.swift in Sources */,
+				B07AA9E81A7665D4DDAAA9C7 /* PlayerController.swift in Sources */,
+				4A89DD9E1C76CD887F3A10C3 /* PlayerOverlay.swift in Sources */,
+				A8CBD44D2EFCB135155E1F7F /* PlayerViewController.swift in Sources */,
+				7BDC287DCAA91EC9582F179E /* RootView.swift in Sources */,
+				45C68360A0CD858EA9B20116 /* SettingsView.swift in Sources */,
+				E0E16528E8128B342774B735 /* ShareController.swift in Sources */,
+				0FDABCDBABB1219BF3025F90 /* TSESIPTVApp.swift in Sources */,
+				6A34FABE0787458255E85BF2 /* TipJar.swift in Sources */,
+				CE5EE0F8CB3B5EA6F3E25B58 /* TouchPlayerViewController.swift in Sources */,
+				AF936E33ED13280E514130D8 /* WelcomeFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F35E8E3CFBA52C2F07537EC7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45ADF7BCAAE8ED763A45173D /* AppConfig.swift in Sources */,
+				07B8FEBF8659DE5F3DC1E434 /* AppModel.swift in Sources */,
+				D23629B510DCAD6539FF937D /* Components.swift in Sources */,
+				9E1F99F7269773EC055C6433 /* FilmsSeriesViews.swift in Sources */,
+				831D6C9D0BEAA4DD61D415EF /* GuideView.swift in Sources */,
+				429EDAA53BA9029758BFB9C2 /* HomeView.swift in Sources */,
+				2D84E7C242F7AC197D757F2A /* LibraryView.swift in Sources */,
+				CE6716F9DAAC282E8CF6D218 /* LicencesView.swift in Sources */,
+				E01A8320E0E682B759A510B0 /* LiveTVView.swift in Sources */,
+				30AC71E4542E9885BC49D536 /* PINPromptWindow.swift in Sources */,
+				ED6E72428B4B622CB7CC7250 /* PlayerController.swift in Sources */,
+				5B68B18DBC4A24B2D00FF468 /* PlayerOverlay.swift in Sources */,
+				59B4398F267FD783423550A6 /* PlayerViewController.swift in Sources */,
+				5AE70F7602BB734596A9EAAD /* RootView.swift in Sources */,
+				DE66925D83C71654B0BAD5BF /* SettingsView.swift in Sources */,
+				E3C3110E3766E43F8648203E /* ShareController.swift in Sources */,
+				B9526A10EBD820A4318DA94A /* TSESIPTVApp.swift in Sources */,
+				A8FE8A0F6F8E92FE25DF736D /* TipJar.swift in Sources */,
+				E15BC57658C2A6914C162111 /* TouchPlayerViewController.swift in Sources */,
+				A8AC9168EBE316805C794D09 /* WelcomeFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		16937345F8570E01581E98C8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CC195C12AAAE1BCE9453F167 /* TSE-S IPTV Mobile */;
+			targetProxy = EAB6DD81C4ECEDC3E431FAE8 /* PBXContainerItemProxy */;
+		};
+		240C7AA5F7B4497123C35124 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1321AFAE422CEBD9B54723D /* TSE-S IPTV Widget */;
+			targetProxy = 7D15BCDA44BD669E34D0ECA8 /* PBXContainerItemProxy */;
+		};
+		483F2D00B0CFD900618D70B8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 24ED9E442F2C40BA4ED2D837 /* TSE-S IPTV Top Shelf */;
+			targetProxy = 3FD1EAE004EC595E7FAC1982 /* PBXContainerItemProxy */;
+		};
+		8E7E9D89D37E5179B25B7AA4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 24ED9E442F2C40BA4ED2D837 /* TSE-S IPTV Top Shelf */;
+			targetProxy = 882E3B40B7095CE807253FED /* PBXContainerItemProxy */;
+		};
+		A8880907EE8D47A37F158D10 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1321AFAE422CEBD9B54723D /* TSE-S IPTV Widget */;
+			targetProxy = C86445192A15D98E4336E8BE /* PBXContainerItemProxy */;
+		};
+		D89308597824ED98BE9E633A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1F9ADFF43024F47A63E847FA /* TSE-S IPTV */;
+			targetProxy = 3A1D769108591E64871CAD52 /* PBXContainerItemProxy */;
+		};
+		F7A0F8E082B2F585898FF3C1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8BD59292FDDF98BD613195BD /* TSE-S IPTV App Store */;
+			targetProxy = 9FE539F5B7B81585276B8F4A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0857FAA33AE6BC9B362C3B0A /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = "Release-AppStore";
+		};
+		0C70ACD51D7FC2E3A32B99C4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D82437144E51C01D4ED0C556 /* TSE-S-IPTV-Widget.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Widget.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Widget-Info.plist";
+			};
+			name = Debug;
+		};
+		0E8C399B92F41162C8771049 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4CDF1DAEC53B6BC2A66A6C6E /* Release-Full.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = "Release-Full";
+		};
+		171EA21A5814E94F9A17E068 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Mobile.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Mobile-Info.plist";
+				PRODUCT_NAME = "TSE-S-IPTV";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-Full";
+		};
+		215CC42C95C8538E26AA489C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0C29DCF116C51B8BA52055EA /* TSE-S-Dock.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-Dock.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-Dock-Info.plist";
+			};
+			name = Debug;
+		};
+		29864B00C5E294E12349D40D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Info.plist";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = Debug;
+		};
+		3D98C46421C7ECA06C4DF69A /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = "cloud.thesoftwareengineer.tse-s-iptv.appstore-uitests";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE_APP";
+				TEST_TARGET_NAME = "TSE-S IPTV App Store";
+			};
+			name = "Release-Full";
+		};
+		53A1D9DDA1D2C3ECC1964844 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = "cloud.thesoftwareengineer.tse-s-iptv.appstore-uitests";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE_APP";
+				TEST_TARGET_NAME = "TSE-S IPTV App Store";
+			};
+			name = Debug;
+		};
+		648CA94832F6712A24034C75 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "cloud.thesoftwareengineer.tse-s-iptv-mobile.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "TSE-S IPTV Mobile";
+			};
+			name = Debug;
+		};
+		65EE895E1D7E22D5AF442462 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D82437144E51C01D4ED0C556 /* TSE-S-IPTV-Widget.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Widget.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Widget-Info.plist";
+			};
+			name = "Release-Full";
+		};
+		67D1D54C5B7E1A5DC307770E /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0C29DCF116C51B8BA52055EA /* TSE-S-Dock.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-Dock.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-Dock-Info.plist";
+			};
+			name = "Release-AppStore";
+		};
+		780CEDCEC4E902C27F806965 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Mobile.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Mobile-Info.plist";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) FFMPEG_ENGINE";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]" = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-Full";
+		};
+		7869B29062166D22408D2FD2 /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = "cloud.thesoftwareengineer.tse-s-iptv.appstore-uitests";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE_APP";
+				TEST_TARGET_NAME = "TSE-S IPTV App Store";
+			};
+			name = "Release-AppStore";
+		};
+		7A17F78FC5CB3C9A0208C291 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8ABE8DE1AD17DECA59FBC05E /* Debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		7C8DDC8636F7C622F419A8CA /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0C29DCF116C51B8BA52055EA /* TSE-S-Dock.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-Dock.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-Dock-Info.plist";
+			};
+			name = "Release-Full";
+		};
+		7F114837C474865D4D2B35C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = Debug;
+		};
+		84E6FE7D54CFA8FA1D7B1AE8 /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8FAEAFBC12514E294AD181D0 /* Release-AppStore.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = "Release-AppStore";
+		};
+		9A4BCDA6C64E3BC9BA9BACF4 /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "cloud.thesoftwareengineer.tse-s-iptv-mobile.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "TSE-S IPTV Mobile";
+			};
+			name = "Release-AppStore";
+		};
+		9E975353AEE51EDE1951BB79 /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Info.plist";
+				PRODUCT_NAME = "TSE-S-IPTV";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-AppStore";
+		};
+		A52273FDA37DF60CE68B1E70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Info.plist";
+				PRODUCT_NAME = "TSE-S-IPTV";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = Debug;
+		};
+		ADBDDEDAAA4A3E0021A1AD9D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 405C6DA668E66E9563421AC0 /* TSE-S-IPTV-TopShelf.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-TopShelf.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-TopShelf-Info.plist";
+			};
+			name = Debug;
+		};
+		AF714A178CE4B9A30D4ED46D /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Info.plist";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-AppStore";
+		};
+		B18AC00EBD580B42701F817F /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D82437144E51C01D4ED0C556 /* TSE-S-IPTV-Widget.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Widget.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Widget-Info.plist";
+			};
+			name = "Release-AppStore";
+		};
+		B691C30A9329055EA403F427 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Info.plist";
+				PRODUCT_NAME = "TSE-S-IPTV";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-Full";
+		};
+		B8E8D17FAF34A4D4AD4788AD /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 95B5A5A81EFA258BA8913742 /* TSE-S-IPTV.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Info.plist";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-Full";
+		};
+		BDB8F275AA29FF606A3AA547 /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 405C6DA668E66E9563421AC0 /* TSE-S-IPTV-TopShelf.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-TopShelf.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-TopShelf-Info.plist";
+			};
+			name = "Release-AppStore";
+		};
+		BECBA0E60B92EA2E20E59507 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 405C6DA668E66E9563421AC0 /* TSE-S-IPTV-TopShelf.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-TopShelf.entitlements";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-TopShelf-Info.plist";
+			};
+			name = "Release-Full";
+		};
+		C5E6C93D020DE06E38956257 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 51F266ECAD21DCE07E892328 /* TSE-S-IPTV-UITests.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = "Release-Full";
+		};
+		C7C5BC0FB7795632027246AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Mobile.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Mobile-Info.plist";
+				PRODUCT_NAME = "TSE-S-IPTV";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = Debug;
+		};
+		D5981C36D0D1B9419719D0F2 /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Mobile.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Mobile-Info.plist";
+				PRODUCT_NAME = "TSE-S-IPTV";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-AppStore";
+		};
+		D892DC2CC5EE52172AE18E32 /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Mobile.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Mobile-Info.plist";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) FFMPEG_ENGINE";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]" = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = "Release-AppStore";
+		};
+		E0FA6763968C87E00CBF2DE1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070AF30C6D0C5A1FBFDE13A0 /* TSE-S-IPTV-Mobile.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/TSE-S-IPTV-Mobile.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/TSE-S-IPTV-Mobile-Info.plist";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) FFMPEG_ENGINE";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]" = "$(inherited) FFMPEG_ENGINE";
+			};
+			name = Debug;
+		};
+		F6D506D95BA7C215B5DFED26 /* Release-Full */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "cloud.thesoftwareengineer.tse-s-iptv-mobile.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "TSE-S IPTV Mobile";
+			};
+			name = "Release-Full";
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04F3995B4228FB0A0B7679B4 /* Build configuration list for PBXNativeTarget "TSE-S Dock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				215CC42C95C8538E26AA489C /* Debug */,
+				67D1D54C5B7E1A5DC307770E /* Release-AppStore */,
+				7C8DDC8636F7C622F419A8CA /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1DC7F3D781FD113F2136A6BA /* Build configuration list for PBXNativeTarget "TSE-S IPTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29864B00C5E294E12349D40D /* Debug */,
+				AF714A178CE4B9A30D4ED46D /* Release-AppStore */,
+				B8E8D17FAF34A4D4AD4788AD /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2F2B564D2F46C22359F64E7F /* Build configuration list for PBXNativeTarget "TSE-S IPTV Top Shelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADBDDEDAAA4A3E0021A1AD9D /* Debug */,
+				BDB8F275AA29FF606A3AA547 /* Release-AppStore */,
+				BECBA0E60B92EA2E20E59507 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3FF3DEDF1871F51D92B13121 /* Build configuration list for PBXProject "TSE-S-IPTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A17F78FC5CB3C9A0208C291 /* Debug */,
+				84E6FE7D54CFA8FA1D7B1AE8 /* Release-AppStore */,
+				0E8C399B92F41162C8771049 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6095C593502AFABAE7051381 /* Build configuration list for PBXNativeTarget "TSE-S IPTV Mobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0FA6763968C87E00CBF2DE1 /* Debug */,
+				D892DC2CC5EE52172AE18E32 /* Release-AppStore */,
+				780CEDCEC4E902C27F806965 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6BDE52BC7DFFF614F248DCFD /* Build configuration list for PBXNativeTarget "TSE-S IPTV App Store UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				53A1D9DDA1D2C3ECC1964844 /* Debug */,
+				7869B29062166D22408D2FD2 /* Release-AppStore */,
+				3D98C46421C7ECA06C4DF69A /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6DA82B29E4F260C203BB7ACD /* Build configuration list for PBXNativeTarget "TSE-S IPTV Mobile App Store" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7C5BC0FB7795632027246AF /* Debug */,
+				D5981C36D0D1B9419719D0F2 /* Release-AppStore */,
+				171EA21A5814E94F9A17E068 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C877186E3F867D2EAC7530BE /* Build configuration list for PBXNativeTarget "TSE-S IPTV Widget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C70ACD51D7FC2E3A32B99C4 /* Debug */,
+				B18AC00EBD580B42701F817F /* Release-AppStore */,
+				65EE895E1D7E22D5AF442462 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D81A559E34484635812D51A6 /* Build configuration list for PBXNativeTarget "TSE-S IPTV App Store" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A52273FDA37DF60CE68B1E70 /* Debug */,
+				9E975353AEE51EDE1951BB79 /* Release-AppStore */,
+				B691C30A9329055EA403F427 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E5DD5D0C5046665A4A7E0392 /* Build configuration list for PBXNativeTarget "TSE-S IPTV Mobile UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				648CA94832F6712A24034C75 /* Debug */,
+				9A4BCDA6C64E3BC9BA9BACF4 /* Release-AppStore */,
+				F6D506D95BA7C215B5DFED26 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F79A76C09F2C7AFF84B9354D /* Build configuration list for PBXNativeTarget "TSE-S IPTV UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7F114837C474865D4D2B35C7 /* Debug */,
+				0857FAA33AE6BC9B362C3B0A /* Release-AppStore */,
+				C5E6C93D020DE06E38956257 /* Release-Full */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		87AA3C6C26293FD1D9A348F1 /* XCLocalSwiftPackageReference "../packages/TSESCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../packages/TSESCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		017A023F8D14B7CFF2168423 /* CatalogStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CatalogStore;
+		};
+		057C0717FBE0F13FD8BD619D /* RecordKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RecordKit;
+		};
+		0600C6573948E1490D3068FD /* CatalogStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CatalogStore;
+		};
+		0649D6FE934314B402A3FDCD /* CatalogStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CatalogStore;
+		};
+		10BC40FE35786DA88B27D31E /* PlayerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlayerKit;
+		};
+		175C7ED51CA8011A64B67EDE /* ShareKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShareKit;
+		};
+		2049DA62DB86CC55CEE36C2D /* RecordKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RecordKit;
+		};
+		313A491C71B6524743CA8584 /* ShareKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShareKit;
+		};
+		344AAFB679AE7E714839FC7E /* ShareKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShareKit;
+		};
+		383BF68C46F7F82F16C88B1C /* PlayerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlayerKit;
+		};
+		4C521883C496CD7F7BBBBCA9 /* PlayerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlayerKit;
+		};
+		515D12BCDC5F5163A42F57B3 /* RecordKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RecordKit;
+		};
+		5B786FE5908A2F363B0B9DCC /* FFmpegEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FFmpegEngine;
+		};
+		6055B4DA8E6CF0829574DFB6 /* CatalogStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CatalogStore;
+		};
+		618D4443E19BCF8B35627F3F /* RecordKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RecordKit;
+		};
+		7504C7C25A5935D5A444D516 /* ShareKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShareKit;
+		};
+		762EA33AF32CD12278201433 /* XtreamKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = XtreamKit;
+		};
+		82963F7018B16E2ECE8897AB /* MediaRemux */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MediaRemux;
+		};
+		886D92BFDB8943AD8DB28296 /* FFmpegEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FFmpegEngine;
+		};
+		9446FE4E0A237922D764AFF4 /* XtreamKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = XtreamKit;
+		};
+		9A13D5230D0C13859CC9EB36 /* XtreamKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = XtreamKit;
+		};
+		A7F4CD85F1D65FB7FC3CA436 /* PlayerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlayerKit;
+		};
+		AE42EF57D4C9400A4B597615 /* XtreamKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = XtreamKit;
+		};
+		C1B7151E969AA272F01DEB11 /* XtreamKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = XtreamKit;
+		};
+		C3337EB3CE76AEA13287E925 /* FFmpegEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FFmpegEngine;
+		};
+		D611A691A4E81B3FEEB5EADA /* CatalogStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CatalogStore;
+		};
+		D880C57914E549D4913B6972 /* CatalogStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CatalogStore;
+		};
+		DC37B7140B0AA903A8E38267 /* RecordKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RecordKit;
+		};
+		F6CF5C9D1B0391226218D4C9 /* FFmpegEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FFmpegEngine;
+		};
+		FF2107C7D85D494C1368EB3D /* ShareKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShareKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1A9BD930B51A280B7D59EE15 /* Project object */;
+}

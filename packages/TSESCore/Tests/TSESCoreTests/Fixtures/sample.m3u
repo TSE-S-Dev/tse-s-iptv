@@ -1,0 +1,11 @@
+#EXTM3U url-tvg="http://example.com/epg.xml"
+#EXTINF:-1 tvg-id="news.uk" tvg-name="News UK" tvg-logo="http://logo.example/news.png" group-title="News, Weather",News UK HD
+http://example.com:8080/live/u/p/1.ts
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Films",Film, With Comma
+http://example.com:8080/movie/u/p/2.mp4
+#EXTGRP:Radio
+#EXTINF:-1,Radio One
+http://radio.example/stream.aac
+
+# comment line
+http://example.com/no-extinf.m3u8

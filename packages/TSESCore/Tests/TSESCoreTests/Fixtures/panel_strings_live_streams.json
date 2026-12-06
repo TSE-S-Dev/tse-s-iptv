@@ -1,0 +1,9 @@
+[
+  {"num": "1", "name": "Everything As Strings", "stream_type": "live", "stream_id": "9001", "stream_icon": "",
+   "epg_channel_id": "", "added": "1700000000", "category_id": "7", "tv_archive": "1", "tv_archive_duration": "5"},
+  {"num": null, "name": "Null And Empty", "stream_id": 9002, "stream_icon": null, "epg_channel_id": null,
+   "category_id": null, "tv_archive": "", "tv_archive_duration": null},
+  {"num": 3, "name": "Missing Stream ID Should Be Skipped", "category_id": "7"},
+  {"num": 4.0, "name": "Float Numbers", "stream_id": 9004.0, "category_ids": "7,8", "tv_archive": true, "tv_archive_duration": 2.0},
+  "garbage entry"
+]

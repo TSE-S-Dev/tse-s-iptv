@@ -1,0 +1,104 @@
+[
+    {
+        "num": 1,
+        "name": "TSE-S Clock",
+        "stream_type": "live",
+        "stream_id": 101,
+        "stream_icon": "",
+        "epg_channel_id": "clock.tse-s",
+        "added": "1793826967",
+        "category_id": "1",
+        "category_ids": [
+            1
+        ],
+        "custom_sid": "",
+        "tv_archive": 1,
+        "direct_source": "",
+        "tv_archive_duration": 3
+    },
+    {
+        "num": 2,
+        "name": "World Clock UTC",
+        "stream_type": "live",
+        "stream_id": 102,
+        "stream_icon": "",
+        "epg_channel_id": "utc.tse-s",
+        "added": "1793826967",
+        "category_id": "1",
+        "category_ids": [
+            1
+        ],
+        "custom_sid": "",
+        "tv_archive": 0,
+        "direct_source": "",
+        "tv_archive_duration": 0
+    },
+    {
+        "num": 3,
+        "name": "SMPTE Bars HD",
+        "stream_type": "live",
+        "stream_id": 201,
+        "stream_icon": "",
+        "epg_channel_id": "bars.tse-s",
+        "added": "1793826967",
+        "category_id": "2",
+        "category_ids": [
+            2
+        ],
+        "custom_sid": "",
+        "tv_archive": 1,
+        "direct_source": "",
+        "tv_archive_duration": 7
+    },
+    {
+        "num": 4,
+        "name": "Colour Wheel",
+        "stream_type": "live",
+        "stream_id": 202,
+        "stream_icon": "",
+        "epg_channel_id": "wheel.tse-s",
+        "added": "1793826967",
+        "category_id": "2",
+        "category_ids": [
+            2
+        ],
+        "custom_sid": "",
+        "tv_archive": 0,
+        "direct_source": "",
+        "tv_archive_duration": 0
+    },
+    {
+        "num": 5,
+        "name": "MPEG-2 1080i (software decode)",
+        "stream_type": "live",
+        "stream_id": 301,
+        "stream_icon": "",
+        "epg_channel_id": "mpeg2.tse-s",
+        "added": "1793826967",
+        "category_id": "3",
+        "category_ids": [
+            3
+        ],
+        "custom_sid": "",
+        "tv_archive": 0,
+        "direct_source": "",
+        "tv_archive_duration": 0
+    },
+    {
+        "num": 6,
+        "name": "HEVC 10-bit Channel",
+        "stream_type": "live",
+        "stream_id": 302,
+        "stream_icon": "",
+        "epg_channel_id": "hevc.tse-s",
+        "added": "1793826967",
+        "category_id": "3",
+        "category_ids": [
+            3
+        ],
+        "custom_sid": "",
+        "tv_archive": 1,
+        "direct_source": "",
+        "tv_archive_duration": 1
+    }
+]

@@ -1,0 +1,20 @@
+// TSE-S IPTV for iPhone, iPad and Mac (Mac Catalyst). A separate App Store app from the Apple TV one:
+// its own bundle ID, App Store record and tip products. The Mac build gets "maccatalyst." in front of
+// the bundle ID, which makes it a third, separate App Store app.
+PRODUCT_NAME = TSE-S-IPTV
+PRODUCT_MODULE_NAME = TSESIPTV
+PRODUCT_BUNDLE_IDENTIFIER = cloud.thesoftwareengineer.tse-s-iptv-mobile
+SDKROOT = iphoneos
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+TARGETED_DEVICE_FAMILY = 1,2
+SUPPORTS_MACCATALYST = YES
+DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = YES
+SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+INFOPLIST_FILE = Config/TSE-S-IPTV-Mobile-Info.plist
+CODE_SIGN_ENTITLEMENTS = Config/TSE-S-IPTV-Mobile.entitlements
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+// Mac Catalyst: "Optimize Interface for Mac" (native Mac controls and text sizes, not a scaled iPad).
+TARGETED_DEVICE_FAMILY[sdk=macosx*] = 6

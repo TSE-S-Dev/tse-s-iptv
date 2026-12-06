@@ -1,0 +1,29 @@
+# Signing: your own team ID, never committed
+apps/Config/Signing.xcconfig
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+packages/TSESCore/Package.resolved
+
+# Test server: generated media and Python caches
+testserver/media-out/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+apps/Config/Local.xcconfig
+
+# App Review server installer (built by testserver/review/build-installer.sh)
+testserver/review/dist/

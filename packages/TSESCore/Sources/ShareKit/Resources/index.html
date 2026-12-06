@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSE-S IPTV · Share to Mac</title>
+<style>
+  :root {
+    --midnight: #0A0F2C; --panel: #131a3f; --line: #222b5c; --text: #EEF1FF; --muted: #9aa3cf;
+    --coral: #FF8A5B; --pink: #FF4F7B; --violet: #8A5CFF; --teal: #14D6C2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+         background: radial-gradient(1200px 600px at 10% -10%, rgba(20,214,194,.12), transparent 60%),
+                     radial-gradient(900px 500px at 100% 0%, rgba(138,92,255,.16), transparent 60%), var(--midnight);
+         color: var(--text); min-height: 100vh; }
+  header { display: flex; align-items: center; gap: 14px; padding: 28px 32px 8px; }
+  .mark { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--coral), var(--pink) 50%, var(--violet));
+          display: grid; place-items: center; transform: rotate(45deg); }
+  .mark::after { content: ""; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+                 transform: rotate(-45deg) translateX(2px); }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+  h1 small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+  main { max-width: 1000px; margin: 0 auto; padding: 16px 32px 48px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .pin { max-width: 420px; margin: 40px auto; text-align: center; }
+  .pin input { font: 600 32px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .4em; text-align: center; width: 100%;
+               padding: 14px 10px 14px 24px; border-radius: 10px; border: 1px solid var(--line); background: var(--midnight); color: var(--text); }
+  .pin input:focus { outline: 2px solid var(--teal); outline-offset: 2px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 9px; padding: 9px 16px; cursor: pointer; color: #08102e; background: var(--teal); }
+  button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  button.danger { background: transparent; color: var(--pink); border: 1px solid rgba(255,79,123,.4); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+  .muted { color: var(--muted); }
+  .error { color: var(--pink); min-height: 1.5em; margin-top: 10px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; background: var(--panel);
+       border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  li img, li .ph { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; background: linear-gradient(135deg, #1c2557, #2a1f5c); }
+  .title { font-weight: 600; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); margin-left: 6px; color: var(--muted); }
+  .badge.rec { color: var(--coral); border-color: rgba(255,138,91,.4); }
+  .actions { display: flex; gap: 8px; }
+  .empty { text-align: center; padding: 48px 0; }
+  progress { width: 100%; accent-color: var(--teal); }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px; }
+  @media (max-width: 640px) { li { grid-template-columns: 1fr; } li img, li .ph { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark" aria-hidden="true"></div>
+  <h1>TSE-S IPTV <small id="device">Share to Mac</small></h1>
+</header>
+<main>
+  <section id="pair" class="card pin" hidden>
+    <h2>Enter the PIN</h2>
+    <p class="muted">Open <strong>Settings › Share to Mac</strong> on the Apple TV to see the 6-digit PIN.</p>
+    <form id="pairForm">
+      <label for="pinInput" class="muted" style="position:absolute;left:-9999px">PIN</label>
+      <input id="pinInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required autofocus>
+      <p style="margin-top:16px"><button type="submit">Connect</button></p>
+      <div class="error" id="pairError" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="library" hidden>
+    <div class="toolbar">
+      <div><strong id="count">0 items</strong> <span class="muted" id="total"></span></div>
+      <div class="actions">
+        <button class="secondary" id="refresh">Refresh</button>
+        <button id="downloadAll">Download all</button>
+      </div>
+    </div>
+    <div id="queue" class="card" hidden style="margin-bottom:16px">
+      <div id="queueText" class="muted"></div>
+      <progress id="queueProgress" max="1" value="0"></progress>
+    </div>
+    <ul id="items"></ul>
+    <div id="empty" class="empty muted" hidden>No recordings or downloads on this Apple TV yet.</div>
+  </section>
+</main>
+<footer>Files stay on your home network. Downloads resume if they are interrupted.</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fmtSize = (b) => { const u = ['B','KB','MB','GB','TB']; let i = 0; while (b >= 1000 && i < u.length - 1) { b /= 1000; i++; } return b.toFixed(i ? 1 : 0) + ' ' + u[i]; };
+  const fmtDur = (s) => { if (!s) return ''; const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? `${h} h ${m} min` : `${m} min`; };
+  const fmtDate = (d) => new Date(d).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let items = [];
+
+  async function api(path, opts = {}) {
+    const res = await fetch(path, { credentials: 'same-origin', ...opts });
+    if (res.status === 401 && path !== '/api/pair') { showPair(); throw new Error('unauthorised'); }
+    return res;
+  }
+
+  function showPair() { $('pair').hidden = false; $('library').hidden = true; $('pinInput').focus(); }
+
+  async function load() {
+    try {
+      const info = await (await fetch('/api/info')).json();
+      $('device').textContent = 'Share to Mac · ' + info.name;
+    } catch (_) {}
+    try {
+      const res = await api('/api/items');
+      const data = await res.json();
+      items = data.items || [];
+      render();
+      $('pair').hidden = true; $('library').hidden = false;
+    } catch (_) {}
+  }
+
+  function render() {
+    const ul = $('items');
+    ul.innerHTML = '';
+    $('empty').hidden = items.length > 0;
+    $('downloadAll').disabled = items.length === 0;
+    $('count').textContent = items.length + (items.length === 1 ? ' item' : ' items');
+    $('total').textContent = items.length ? '· ' + fmtSize(items.reduce((a, i) => a + (i.size || 0), 0)) : '';
+    for (const it of items) {
+      const li = document.createElement('li');
+      const art = it.artworkURL ? `<img src="${esc(it.artworkURL)}" alt="" loading="lazy">` : '<div class="ph"></div>';
+      const kind = it.kind === 'recording' ? '<span class="badge rec">Recording</span>' : '<span class="badge">Download</span>';
+      const live = it.status === 'inProgress' ? '<span class="badge rec">● Recording now</span>' : '';
+      li.innerHTML = `${art}
+        <div><div class="title">${esc(it.title)} ${kind}${live}</div>
+          <div class="meta">${esc([it.channelName, it.subtitle].filter(Boolean).join(' · '))}</div>
+          <div class="meta">${fmtSize(it.size)}${it.duration ? ' · ' + fmtDur(it.duration) : ''} · ${fmtDate(it.createdAt)}</div></div>
+        <div class="actions">
+          <a href="/api/items/${encodeURIComponent(it.id)}/file?download=1" download><button ${it.status !== 'complete' ? 'disabled' : ''}>Download</button></a>
+          <button class="danger" data-del="${esc(it.id)}">Delete from Apple TV</button>
+        </div>`;
+      ul.appendChild(li);
+    }
+  }
+
+  $('pairForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('pairError').textContent = '';
+    const res = await api('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                         body: JSON.stringify({ pin: $('pinInput').value.trim() }) });
+    if (res.ok) { $('pinInput').value = ''; load(); return; }
+    const body = await res.json().catch(() => ({}));
+    $('pairError').textContent = body.remainingTries ? `Wrong PIN. ${body.remainingTries} tries left.` : (body.error || 'Could not connect.');
+  });
+
+  $('items').addEventListener('click', async (e) => {
+    const id = e.target.getAttribute && e.target.getAttribute('data-del');
+    if (!id) return;
+    const it = items.find((i) => i.id === id);
+    if (!confirm(`Delete "${it ? it.title : 'this item'}" from the Apple TV? This cannot be undone.`)) return;
+    await api('/api/items/' + encodeURIComponent(id), { method: 'DELETE' });
+    load();
+  });
+
+  $('refresh').addEventListener('click', load);
+
+  // Each file is already large, so no zip: queue the files one after another.
+  $('downloadAll').addEventListener('click', async () => {
+    const ready = items.filter((i) => i.status === 'complete');
+    $('queue').hidden = false;
+    for (let n = 0; n < ready.length; n++) {
+      $('queueText').textContent = `Starting download ${n + 1} of ${ready.length}: ${ready[n].title}`;
+      $('queueProgress').value = n / ready.length;
+      const a = document.createElement('a');
+      a.href = `/api/items/${encodeURIComponent(ready[n].id)}/file?download=1`;
+      a.download = '';
+      document.body.appendChild(a); a.click(); a.remove();
+      await new Promise((r) => setTimeout(r, 2500));
+    }
+    $('queueProgress').value = 1;
+    $('queueText').textContent = `${ready.length} downloads started. Safari shows their progress in its Downloads list.`;
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

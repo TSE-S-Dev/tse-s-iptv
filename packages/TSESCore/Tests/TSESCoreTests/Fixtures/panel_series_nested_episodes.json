@@ -1,0 +1,11 @@
+{
+  "seasons": [],
+  "info": {"name": "Nested", "cover": "http://img.example/c.jpg", "plot": "Episodes arrive as an array of arrays.",
+           "rating": "", "backdrop_path": "http://img.example/b.jpg"},
+  "episodes": [
+    [{"id": "77001", "episode_num": "2", "title": "Second", "container_extension": "mkv", "season": "1", "info": []},
+     {"id": "77000", "episode_num": "1", "title": "First", "container_extension": "mkv", "season": "1",
+      "info": {"duration_secs": "1500", "plot": "Pilot"}}],
+    [{"id": "77100", "episode_num": 1, "title": "S2 opener", "container_extension": "mp4", "season": 2}]
+  ]
+}

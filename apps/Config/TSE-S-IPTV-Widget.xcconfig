@@ -1,0 +1,17 @@
+// Home Screen and Lock Screen widgets for TSE-S IPTV on iPhone, iPad and Mac: the Top Shelf's
+// Continue Watching and favourite channels.
+PRODUCT_NAME = TSE-S-IPTV-Widget
+PRODUCT_MODULE_NAME = TSESWidget
+PRODUCT_BUNDLE_IDENTIFIER = cloud.thesoftwareengineer.tse-s-iptv-mobile.widget
+SDKROOT = iphoneos
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+TARGETED_DEVICE_FAMILY = 1,2
+SUPPORTS_MACCATALYST = YES
+DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = YES
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+INFOPLIST_FILE = Config/TSE-S-IPTV-Widget-Info.plist
+CODE_SIGN_ENTITLEMENTS = Config/TSE-S-IPTV-Widget.entitlements
+SKIP_INSTALL = YES
+APPLICATION_EXTENSION_API_ONLY = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+TARGETED_DEVICE_FAMILY[sdk=macosx*] = 6

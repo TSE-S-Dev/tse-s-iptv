@@ -1,0 +1,29 @@
+# HTTPS mode: Caddy on ports 80 and 443 with a Let's Encrypt certificate for REVIEW_DOMAIN.
+services:
+  xtream-mock:
+    expose: ["8080"]
+    environment:
+      TRUST_PROXY: "1"
+
+  caddy:
+    image: caddy:2.8-alpine
+    depends_on:
+      xtream-mock:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      REVIEW_DOMAIN: "${REVIEW_DOMAIN:?REVIEW_DOMAIN is not set}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  caddy-data:
+  caddy-config:

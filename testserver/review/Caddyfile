@@ -1,0 +1,7 @@
+# HTTPS in front of the App Review server. Caddy gets and renews the certificate on its own.
+{$REVIEW_DOMAIN} {
+	reverse_proxy xtream-mock:8080 {
+		header_up X-Forwarded-Host {host}
+		flush_interval -1
+	}
+}

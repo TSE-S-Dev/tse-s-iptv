@@ -1,0 +1,96 @@
+{
+    "seasons": [
+        {
+            "season_number": 1,
+            "name": "Season 1",
+            "episode_count": "3"
+        },
+        {
+            "season_number": 2,
+            "name": "Season 2",
+            "episode_count": "2"
+        }
+    ],
+    "info": {
+        "name": "Test Card Tales",
+        "cover": "",
+        "plot": "A short series of generated episodes for testing seasons, resume points and downloads.",
+        "cast": "Bars, Tone",
+        "director": "FFmpeg",
+        "genre": "Test",
+        "releaseDate": "2026-12-04",
+        "rating": "7.5",
+        "backdrop_path": []
+    },
+    "episodes": {
+        "1": [
+            {
+                "id": "500111",
+                "episode_num": 1,
+                "title": "Episode 1: Pattern 76",
+                "container_extension": "mp4",
+                "season": 1,
+                "added": "1793826967",
+                "info": {
+                    "plot": "Season 1, episode 1 of the generated test series.",
+                    "duration_secs": 20,
+                    "movie_image": ""
+                }
+            },
+            {
+                "id": "500112",
+                "episode_num": 2,
+                "title": "Episode 2: Pattern 77",
+                "container_extension": "mp4",
+                "season": 1,
+                "added": "1793826967",
+                "info": {
+                    "plot": "Season 1, episode 2 of the generated test series.",
+                    "duration_secs": 20,
+                    "movie_image": ""
+                }
+            },
+            {
+                "id": "500113",
+                "episode_num": 3,
+                "title": "Episode 3: Pattern 78",
+                "container_extension": "mp4",
+                "season": 1,
+                "added": "1793826967",
+                "info": {
+                    "plot": "Season 1, episode 3 of the generated test series.",
+                    "duration_secs": 20,
+                    "movie_image": ""
+                }
+            }
+        ],
+        "2": [
+            {
+                "id": "500121",
+                "episode_num": 1,
+                "title": "Episode 1: Pattern 86",
+                "container_extension": "mp4",
+                "season": 2,
+                "added": "1793826967",
+                "info": {
+                    "plot": "Season 2, episode 1 of the generated test series.",
+                    "duration_secs": 20,
+                    "movie_image": ""
+                }
+            },
+            {
+                "id": "500122",
+                "episode_num": 2,
+                "title": "Episode 2: Pattern 87",
+                "container_extension": "mp4",
+                "season": 2,
+                "added": "1793826967",
+                "info": {
+                    "plot": "Season 2, episode 2 of the generated test series.",
+                    "duration_secs": 20,
+                    "movie_image": ""
+                }
+            }
+        ]
+    }
+}

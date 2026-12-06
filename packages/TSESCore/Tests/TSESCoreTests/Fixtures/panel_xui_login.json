@@ -1,0 +1,7 @@
+{
+  "user_info": {"username": "xui", "password": "secret", "message": "", "auth": true, "status": "Active",
+                "exp_date": null, "is_trial": 0, "active_cons": 1, "created_at": 1690000000,
+                "max_connections": 3, "allowed_output_formats": ["ts"]},
+  "server_info": {"xui": true, "version": "1.5.12", "url": "panel.example", "port": 8080, "https_port": 8443,
+                  "server_protocol": "https", "timezone": "America/New_York", "timestamp_now": 1765000000}
+}

@@ -1,0 +1,32 @@
+{
+    "epg_listings": [
+        {
+            "id": "1796418000",
+            "epg_id": "1",
+            "title": "VGhlIFRlc3QgQ2FyZCBIb3Vy",
+            "lang": "en",
+            "start": "2026-12-04 21:00:00",
+            "end": "2026-12-04 21:30:00",
+            "description": "VGhlIFRlc3QgQ2FyZCBIb3VyIG9uIFlvU3RyZWFtIENsb2NrLiBHZW5lcmF0ZWQgZ3VpZGUgZGF0YSBmb3IgdGVzdGluZyBub3cvbmV4dCwgdGhlIGd1aWRlIGdyaWQgYW5kIGNhdGNoLXVwLg==",
+            "channel_id": "clock.tse-s",
+            "start_timestamp": "1796418000",
+            "stop_timestamp": "1796419800",
+            "now_playing": 1,
+            "has_archive": 0
+        },
+        {
+            "id": "1796419800",
+            "epg_id": "1",
+            "title": "Q29sb3VyIEJhcnMgTGl2ZQ==",
+            "lang": "en",
+            "start": "2026-12-04 21:30:00",
+            "end": "2026-12-04 22:00:00",
+            "description": "Q29sb3VyIEJhcnMgTGl2ZSBvbiBZb1N0cmVhbSBDbG9jay4gR2VuZXJhdGVkIGd1aWRlIGRhdGEgZm9yIHRlc3Rpbmcgbm93L25leHQsIHRoZSBndWlkZSBncmlkIGFuZCBjYXRjaC11cC4=",
+            "channel_id": "clock.tse-s",
+            "start_timestamp": "1796419800",
+            "stop_timestamp": "1796421600",
+            "now_playing": 0,
+            "has_archive": 0
+        }
+    ]
+}

@@ -1,0 +1,444 @@
+# Generates TSE-S-IPTV.xcodeproj:  cd apps && xcodegen generate
+# The generated project is committed so the repository opens and builds straight after cloning;
+# edit this file (and the .xcconfig files), not the project, then regenerate.
+name: TSE-S-IPTV
+
+options:
+  bundleIdPrefix: cloud.thesoftwareengineer
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+  defaultConfig: Debug
+  deploymentTarget:
+    tvOS: "17.0"
+    macOS: "14.0"
+    iOS: "17.0"
+  # Xcode resolves a scheme's StoreKit file from TSE-S-IPTV.xcworkspace itself ("../apps/…"), but XcodeGen
+  # always writes "../../" in front. Put back the path Xcode saves when you pick the file by hand.
+  postGenCommand: sed -i '' -e 's|identifier = "../../apps/Config/TipJar.storekit"|identifier = "../apps/Config/TipJar.storekit"|' -e 's|identifier = "../../apps/Config/TipJar-Mobile.storekit"|identifier = "../apps/Config/TipJar-Mobile.storekit"|' "TSE-S-IPTV.xcodeproj/xcshareddata/xcschemes/TSE-S IPTV.xcscheme" "TSE-S-IPTV.xcodeproj/xcshareddata/xcschemes/TSE-S IPTV App Store.xcscheme" "TSE-S-IPTV.xcodeproj/xcshareddata/xcschemes/TSE-S IPTV Mobile.xcscheme" "TSE-S-IPTV.xcodeproj/xcshareddata/xcschemes/TSE-S IPTV Mobile App Store.xcscheme"
+
+configs:
+  Debug: debug
+  Release-Full: release
+  Release-AppStore: release
+
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release-Full: Config/Release-Full.xcconfig
+  Release-AppStore: Config/Release-AppStore.xcconfig
+
+packages:
+  TSESCore:
+    path: ../packages/TSESCore
+
+# Both Apple TV apps share everything except the FFmpeg engine (see README › Build configurations).
+targetTemplates:
+  TSESIPTVApp:
+    type: application
+    platform: tvOS
+    configFiles:
+      Debug: Config/TSE-S-IPTV.xcconfig
+      Release-Full: Config/TSE-S-IPTV.xcconfig
+      Release-AppStore: Config/TSE-S-IPTV.xcconfig
+    sources:
+      - path: TSE-S-IPTV
+      - path: Licences
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: TSESCore
+        product: XtreamKit
+      - package: TSESCore
+        product: CatalogStore
+      - package: TSESCore
+        product: PlayerKit
+      - package: TSESCore
+        product: RecordKit
+      - package: TSESCore
+        product: ShareKit
+      - target: TSE-S IPTV Top Shelf
+        embed: true
+    info:
+      path: Config/TSE-S-IPTV-Info.plist
+      properties:
+        CFBundleDisplayName: TSE-S IPTV
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities: [arm64]
+        UIBackgroundModes: [audio]
+        TSESDefaultServer: $(TSES_DEFAULT_SERVER)
+        NSLocalNetworkUsageDescription: TSE-S IPTV shares your recordings and downloads with Macs on your home network when you turn on Share to Mac.
+        NSBonjourServices: [_tse-s-iptv._tcp, _http._tcp]
+        NSAppTransportSecurity:
+          # Many IPTV providers only offer plain HTTP. See the App Review notes in README.
+          # Keep this the only key: if NSAllowsArbitraryLoadsForMedia or NSAllowsLocalNetworking is
+          # also present, the system ignores NSAllowsArbitraryLoads and blocks HTTP providers.
+          NSAllowsArbitraryLoads: true
+        CFBundleURLTypes:
+          - CFBundleURLName: cloud.thesoftwareengineer.tse-s-iptv
+            CFBundleURLSchemes: [tse-s-iptv]
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: Config/TSE-S-IPTV.entitlements
+      properties:
+        com.apple.security.application-groups: [group.cloud.thesoftwareengineer.tse-s-iptv]
+        keychain-access-groups: [$(AppIdentifierPrefix)cloud.thesoftwareengineer.tse-s-iptv.shared]
+
+
+  TSESIPTVMobileApp:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: Config/TSE-S-IPTV-Mobile.xcconfig
+      Release-Full: Config/TSE-S-IPTV-Mobile.xcconfig
+      Release-AppStore: Config/TSE-S-IPTV-Mobile.xcconfig
+    sources:
+      - path: TSE-S-IPTV
+        excludes: [Resources/**]
+      - path: TSE-S-IPTV-Mobile
+      - path: Licences
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: TSESCore
+        product: XtreamKit
+      - package: TSESCore
+        product: CatalogStore
+      - package: TSESCore
+        product: PlayerKit
+      - package: TSESCore
+        product: RecordKit
+      - package: TSESCore
+        product: ShareKit
+      - target: TSE-S IPTV Widget
+        embed: true
+    info:
+      path: Config/TSE-S-IPTV-Mobile-Info.plist
+      properties:
+        CFBundleDisplayName: TSE-S IPTV
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        LSApplicationCategoryType: public.app-category.entertainment
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities: [arm64]
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSupportsIndirectInputEvents: true
+        TSESDefaultServer: $(TSES_DEFAULT_SERVER)
+        NSLocalNetworkUsageDescription: TSE-S IPTV shares your recordings and downloads with Macs on your home network when you turn on Share to Mac.
+        NSBonjourServices: [_tse-s-iptv._tcp, _http._tcp]
+        NSAppTransportSecurity:
+          # Many IPTV providers only offer plain HTTP: see the Apple TV app's Info.plist.
+          NSAllowsArbitraryLoads: true
+        CFBundleURLTypes:
+          - CFBundleURLName: cloud.thesoftwareengineer.tse-s-iptv-mobile
+            CFBundleURLSchemes: [tse-s-iptv]
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: Config/TSE-S-IPTV-Mobile.entitlements
+      properties:
+        com.apple.security.application-groups: [group.cloud.thesoftwareengineer.tse-s-iptv]
+        keychain-access-groups: [$(AppIdentifierPrefix)cloud.thesoftwareengineer.tse-s-iptv.shared]
+        # Mac Catalyst only (ignored on iPhone and iPad): the Mac App Store sandbox.
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+        com.apple.security.files.user-selected.read-write: true
+
+# In the project navigator but in no target: Xcode's scheme editor only finds StoreKit files that belong
+# to the project.
+fileGroups:
+  - Config/TipJar.storekit
+  - Config/TipJar-Mobile.storekit
+
+targets:
+  # Both Apple TV targets have Apple's player plus the FFmpeg engine (MPVKit, LGPL), so every format plays.
+  # This one is for Debug, Release-Full and building from source.
+  TSE-S IPTV:
+    templates: [TSESIPTVApp]
+    dependencies:
+      - package: TSESCore
+        product: FFmpegEngine
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) FFMPEG_ENGINE
+
+  # App Store build (Release-AppStore: tip jar, no test server). FFmpeg ships under the LGPL: the app's complete
+  # source is public, and Settings › About lists the libraries, their licences and where the source is.
+  TSE-S IPTV App Store:
+    templates: [TSESIPTVApp]
+    dependencies:
+      - package: TSESCore
+        product: FFmpegEngine
+    settings:
+      base:
+        PRODUCT_NAME: TSE-S-IPTV
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) FFMPEG_ENGINE
+
+  TSE-S IPTV Top Shelf:
+    type: tv-app-extension
+    platform: tvOS
+    configFiles:
+      Debug: Config/TSE-S-IPTV-TopShelf.xcconfig
+      Release-Full: Config/TSE-S-IPTV-TopShelf.xcconfig
+      Release-AppStore: Config/TSE-S-IPTV-TopShelf.xcconfig
+    sources:
+      - path: TSE-S-IPTV-TopShelf
+    dependencies:
+      - package: TSESCore
+        product: CatalogStore
+      - sdk: TVServices.framework
+    info:
+      path: Config/TSE-S-IPTV-TopShelf-Info.plist
+      properties:
+        CFBundleDisplayName: TSE-S IPTV Top Shelf
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.tv-top-shelf
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ContentProvider
+    entitlements:
+      path: Config/TSE-S-IPTV-TopShelf.entitlements
+      properties:
+        com.apple.security.application-groups: [group.cloud.thesoftwareengineer.tse-s-iptv]
+
+  # iPhone, iPad and Mac (Mac Catalyst): a separate App Store app built from the same sources as the
+  # Apple TV app. Platform differences are #if os(tvOS) / os(iOS) in the shared code.
+  # iPhone, iPad and Mac (Catalyst). Full build (Debug, Release-Full): Apple's player plus the FFmpeg engine on
+  # iPhone and iPad, for what Apple's decoders can't play (10-bit H.264, MPEG-2, VP9, AV1, DTS…). MPVKit has no
+  # Mac Catalyst build, so the Mac version of this target leaves FFmpeg out.
+  TSE-S IPTV Mobile:
+    templates: [TSESIPTVMobileApp]
+    dependencies:
+      - package: TSESCore
+        product: FFmpegEngine
+        platformFilter: iOS
+    settings:
+      base:
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]": $(inherited) FFMPEG_ENGINE
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]": $(inherited) FFMPEG_ENGINE
+
+  # App Store build for iPhone and iPad, with FFmpeg as for the Apple TV App Store build. Macs get this same app
+  # ("Designed for iPad", Apple silicon) rather than a Catalyst build, because MPVKit has no Catalyst build and
+  # the App Store app must play every format. The Catalyst build of the target above stays for Developer ID.
+  TSE-S IPTV Mobile App Store:
+    templates: [TSESIPTVMobileApp]
+    dependencies:
+      - package: TSESCore
+        product: FFmpegEngine
+    settings:
+      base:
+        PRODUCT_NAME: TSE-S-IPTV
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) FFMPEG_ENGINE
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+
+  TSE-S IPTV Widget:
+    type: app-extension
+    platform: iOS
+    configFiles:
+      Debug: Config/TSE-S-IPTV-Widget.xcconfig
+      Release-Full: Config/TSE-S-IPTV-Widget.xcconfig
+      Release-AppStore: Config/TSE-S-IPTV-Widget.xcconfig
+    sources:
+      - path: TSE-S-IPTV-Widget
+    dependencies:
+      - package: TSESCore
+        product: CatalogStore
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: Config/TSE-S-IPTV-Widget-Info.plist
+      properties:
+        CFBundleDisplayName: TSE-S IPTV
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Config/TSE-S-IPTV-Widget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.cloud.thesoftwareengineer.tse-s-iptv]
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+
+  # Touch-driven UI tests and screenshots for the iPhone and iPad app (needs the Docker test server).
+  TSE-S IPTV Mobile UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: TSE-S-IPTV-Mobile-UITests
+    dependencies:
+      - target: TSE-S IPTV Mobile
+    settings:
+      base:
+        TEST_TARGET_NAME: TSE-S IPTV Mobile
+        PRODUCT_BUNDLE_IDENTIFIER: cloud.thesoftwareengineer.tse-s-iptv-mobile.uitests
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        GENERATE_INFOPLIST_FILE: YES
+
+  TSE-S Dock:
+    type: application
+    platform: macOS
+    configFiles:
+      Debug: Config/TSE-S-Dock.xcconfig
+      Release-Full: Config/TSE-S-Dock.xcconfig
+      Release-AppStore: Config/TSE-S-Dock.xcconfig
+    sources:
+      - path: TSE-S-Dock
+    dependencies:
+      - package: TSESCore
+        product: XtreamKit
+      - package: TSESCore
+        product: RecordKit
+      - package: TSESCore
+        product: ShareKit
+      - package: TSESCore
+        product: MediaRemux
+    info:
+      path: Config/TSE-S-Dock-Info.plist
+      properties:
+        CFBundleDisplayName: TSE-S Dock
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.video
+        LSUIElement: true
+        NSLocalNetworkUsageDescription: TSE-S Dock finds Apple TVs running TSE-S IPTV on your home network and copies your recordings.
+        NSBonjourServices: [_tse-s-iptv._tcp]
+        NSAppTransportSecurity:
+          # The background recorder opens the provider's stream URL, which is often plain HTTP.
+          # Must be the only key (NSAllowsLocalNetworking alongside it would disable it).
+          NSAllowsArbitraryLoads: true
+    entitlements:
+      path: Config/TSE-S-Dock.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.assets.movies.read-write: true
+
+  TSE-S IPTV UITests:
+    type: bundle.ui-testing
+    platform: tvOS
+    configFiles:
+      Debug: Config/TSE-S-IPTV-UITests.xcconfig
+      Release-Full: Config/TSE-S-IPTV-UITests.xcconfig
+      Release-AppStore: Config/TSE-S-IPTV-UITests.xcconfig
+    sources:
+      - path: TSE-S-IPTV-UITests
+    dependencies:
+      - target: TSE-S IPTV
+
+  # The same UI tests against the App Store build (release settings: tip jar, no test server default).
+  TSE-S IPTV App Store UITests:
+    type: bundle.ui-testing
+    platform: tvOS
+    configFiles:
+      Debug: Config/TSE-S-IPTV-UITests.xcconfig
+      Release-Full: Config/TSE-S-IPTV-UITests.xcconfig
+      Release-AppStore: Config/TSE-S-IPTV-UITests.xcconfig
+    sources:
+      - path: TSE-S-IPTV-UITests
+    dependencies:
+      - target: TSE-S IPTV App Store
+    settings:
+      base:
+        TEST_TARGET_NAME: TSE-S IPTV App Store
+        PRODUCT_BUNDLE_IDENTIFIER: cloud.thesoftwareengineer.tse-s-iptv.appstore-uitests
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APPSTORE_APP
+
+# Integration tests against the Docker test server run when TSES_TEST_SERVER is set, e.g.
+#   TEST_RUNNER_TSES_TEST_SERVER=http://localhost:8080 xcodebuild test -scheme "TSE-S IPTV" ...
+schemes:
+  TSE-S IPTV:
+    build:
+      targets:
+        TSE-S IPTV: all
+        TSE-S IPTV Top Shelf: all
+    run:
+      config: Debug
+      # Metal API validation crashes MoltenVK when the FFmpeg engine plays HDR (KhronosGroup/MoltenVK#2226).
+      enableGPUValidationMode: false
+      # Local tip products, so the tip jar works in the simulator before App Store Connect has them.
+      # Open TSE-S-IPTV.xcworkspace (as the README says): see postGenCommand for the path Xcode needs.
+      storeKitConfiguration: apps/Config/TipJar.storekit
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - package: TSESCore/TSESCoreTests
+        - name: TSE-S IPTV UITests
+    profile:
+      config: Release-Full
+    analyze:
+      config: Debug
+    archive:
+      config: Release-Full
+  TSE-S IPTV App Store:
+    build:
+      targets:
+        TSE-S IPTV App Store: all
+        TSE-S IPTV Top Shelf: all
+    run:
+      config: Debug
+      enableGPUValidationMode: false
+      storeKitConfiguration: apps/Config/TipJar.storekit  # see the TSE-S IPTV scheme
+    test:
+      config: Debug
+      targets:
+        - package: TSESCore/TSESCoreTests
+        - name: TSE-S IPTV App Store UITests
+    profile:
+      config: Release-AppStore
+    archive:
+      config: Release-AppStore
+  TSE-S IPTV Mobile:
+    build:
+      targets:
+        TSE-S IPTV Mobile: all
+        TSE-S IPTV Widget: all
+    run:
+      config: Debug
+      storeKitConfiguration: apps/Config/TipJar-Mobile.storekit
+    test:
+      config: Debug
+      targets:
+        - name: TSE-S IPTV Mobile UITests
+    profile:
+      config: Release-Full
+    archive:
+      config: Release-Full
+  TSE-S IPTV Mobile App Store:
+    build:
+      targets:
+        TSE-S IPTV Mobile App Store: all
+        TSE-S IPTV Widget: all
+    run:
+      config: Debug
+      storeKitConfiguration: apps/Config/TipJar-Mobile.storekit
+    profile:
+      config: Release-AppStore
+    archive:
+      config: Release-AppStore
+  TSE-S Dock:
+    build:
+      targets:
+        TSE-S Dock: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: TSESCore/TSESCoreTests
+    profile:
+      config: Release-Full
+    archive:
+      config: Release-Full

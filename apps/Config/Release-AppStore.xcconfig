@@ -1,0 +1,12 @@
+// App Store submission. If App Review rejects recording or downloading (guideline 5.2.3),
+// set TSES_RECORDING_FLAG to nothing below: those features are compiled out of this build
+// and stay in Release-Full (TestFlight) and the source code.
+#include "Shared.xcconfig"
+
+TSES_RECORDING_FLAG = RECORDING_ENABLED
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(TSES_RECORDING_FLAG) APPSTORE
+SWIFT_OPTIMIZATION_LEVEL = -O
+SWIFT_COMPILATION_MODE = wholemodule
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+VALIDATE_PRODUCT = YES
+TSES_DEFAULT_SERVER =

@@ -1,0 +1,41 @@
+# App Review server: base services. install.sh adds compose.https.yml or compose.http.yml.
+# Everything is namespaced under the compose project "tse-s-review": its own containers, network,
+# volumes and image tag, so nothing else on the machine is touched.
+services:
+  media-init:
+    build: ..
+    image: tse-s/testserver:review
+    command: ["/app/media/generate.sh"]
+    environment:
+      MEDIA_DIR: /media
+      FETCH_BLENDER: "${FETCH_BLENDER:-1}"
+      DURATION: "${DURATION:-30}"
+    volumes:
+      - media:/media
+    restart: "no"
+
+  xtream-mock:
+    build: ..
+    image: tse-s/testserver:review
+    depends_on:
+      media-init:
+        condition: service_completed_successfully
+    environment:
+      MEDIA_DIR: /media
+      XTREAM_USERS: "${REVIEW_USER:-review}:${REVIEW_PASSWORD:?REVIEW_PASSWORD is not set}:4"
+      TIMEZONE: "${TIMEZONE:-Europe/London}"
+      QUIET: "1"
+    volumes:
+      - media:/media:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  media:

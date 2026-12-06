@@ -1,0 +1,6 @@
+# HTTP mode: the server alone on HTTP_PORT, for machines where 80 and 443 are already in use.
+# The app allows plain HTTP providers (NSAllowsArbitraryLoads), so App Review can use this.
+services:
+  xtream-mock:
+    ports:
+      - "${HTTP_PORT:?HTTP_PORT is not set}:8080"

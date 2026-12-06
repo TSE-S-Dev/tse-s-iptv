@@ -1,0 +1,8 @@
+# Proxy mode: the server on 127.0.0.1:HTTP_PORT only, for a machine that already runs a web server
+# (nginx, Apache, Caddy) on 80/443. That web server proxies REVIEW_DOMAIN here and handles HTTPS.
+services:
+  xtream-mock:
+    ports:
+      - "127.0.0.1:${HTTP_PORT:?HTTP_PORT is not set}:8080"
+    environment:
+      TRUST_PROXY: "1"

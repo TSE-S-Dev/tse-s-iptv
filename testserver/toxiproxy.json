@@ -1,0 +1,8 @@
+[
+  {
+    "name": "xtream",
+    "listen": "0.0.0.0:8081",
+    "upstream": "xtream-mock:8080",
+    "enabled": true
+  }
+]

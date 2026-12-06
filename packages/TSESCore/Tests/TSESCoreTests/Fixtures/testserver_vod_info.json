@@ -1,0 +1,35 @@
+{
+    "info": {
+        "movie_image": "",
+        "plot": "HEVC Main 10, BT.2020, PQ transfer and HDR10 mastering metadata.",
+        "cast": "Test Pattern, Colour Bars",
+        "director": "FFmpeg",
+        "genre": "Test",
+        "releasedate": "2026-12-04",
+        "rating": "8.1",
+        "duration_secs": 12,
+        "duration": "00:00:12",
+        "video": {
+            "codec_name": "hevc"
+        },
+        "audio": {
+            "codec_name": "aac"
+        },
+        "backdrop_path": [],
+        "youtube_trailer": ""
+    },
+    "movie_data": {
+        "num": 3,
+        "name": "HDR10 HEVC + AAC",
+        "stream_type": "movie",
+        "stream_id": 1003,
+        "stream_icon": "",
+        "rating": "8.1",
+        "rating_5based": 4.0,
+        "added": "1793827970",
+        "category_id": "10",
+        "container_extension": "mp4",
+        "custom_sid": "",
+        "direct_source": ""
+    }
+}

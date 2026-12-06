@@ -1,0 +1,28 @@
+{
+    "user_info": {
+        "username": "demo",
+        "password": "demo",
+        "message": "TSE-S IPTV test server",
+        "auth": 1,
+        "status": "Active",
+        "exp_date": "1827954988",
+        "is_trial": "0",
+        "active_cons": "1",
+        "created_at": "1793826967",
+        "max_connections": "4",
+        "allowed_output_formats": [
+            "m3u8",
+            "ts"
+        ]
+    },
+    "server_info": {
+        "url": "localhost",
+        "port": "18080",
+        "https_port": "",
+        "server_protocol": "http",
+        "rtmp_port": "",
+        "timezone": "Europe/London",
+        "timestamp_now": 1796418988,
+        "time_now": "2026-12-04 21:16:28"
+    }
+}

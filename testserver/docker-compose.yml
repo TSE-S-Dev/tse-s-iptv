@@ -1,0 +1,52 @@
+# docker compose up            → test server on http://localhost:8080 (login demo / demo)
+# docker compose --profile faults up   → also Toxiproxy on :8081 (latency, packet loss, drops)
+name: tse-s-testserver
+
+services:
+  media-init:
+    build: .
+    image: tse-s/testserver:dev
+    command: ["/app/media/generate.sh"]
+    environment:
+      MEDIA_DIR: /media
+      FETCH_BLENDER: "${FETCH_BLENDER:-0}"
+      DURATION: "${DURATION:-30}"
+    volumes:
+      - media:/media
+    restart: "no"
+
+  xtream-mock:
+    image: tse-s/testserver:dev
+    build: .
+    depends_on:
+      media-init:
+        condition: service_completed_successfully
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      MEDIA_DIR: /media
+      XTREAM_USERS: "${XTREAM_USERS:-demo:demo:4,limited:limited:1,expired:expired:1:Expired}"
+      TIMEZONE: "${TIMEZONE:-Europe/London}"
+    volumes:
+      - media:/media:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  faults:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    profiles: ["faults"]
+    depends_on:
+      - xtream-mock
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    ports:
+      - "8081:8081"   # proxied test server: point the app here to test bad networks
+      - "8474:8474"   # Toxiproxy API: add toxics with toxiproxy-cli or curl
+    volumes:
+      - ./toxiproxy.json:/config/toxiproxy.json:ro
+
+volumes:
+  media:
